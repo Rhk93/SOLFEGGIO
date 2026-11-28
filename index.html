@@ -325,8 +325,8 @@ footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;fo
    <div style="text-align:center"><div class="big" id="bnum">1</div><div class="tn" id="bfd">forte</div><p style="margin:auto">Conta ad alta voce e batti forte le mani sul primo battito!</p></div>
   </div></div>
  <div class="card"><h2>La battuta è una torta</h2>
-  <p>La torta è sempre <b>una battuta intera</b>. Il tempo dice in quante <b>fette</b> tagliarla: in 2/4 due, in 3/4 tre, in 4/4 quattro. Ogni fetta è <b>un battito</b> (una semiminima): se le fette sono meno sembrano più grandi, ma valgono sempre un battito. Quando tutte le fette sono piene, la battuta è completa!</p>
-  <p>Nei tempi in ottavi (6/8, 9/8, 12/8) ogni fetta è un battito diviso in <b>3 crome</b>. Con la stessa velocità del battito, una battuta di 9/8 dura come una di 3/4 (3 battiti): non è più veloce la battuta, sono più veloci le crome, perché ne entrano 3 per battito invece di 2.</p>
+  <p>La torta intera vale sempre <b>4 battiti</b> e ogni <b>fetta</b> è <b>un battito</b>. La battuta prende tante fette quanti sono i battiti: in 2/4 <b>metà torta</b> (2 semiminime), in 3/4 <b>3 fette su 4</b>, in 4/4 <b>la torta intera</b>. La parte trasparente è fuori dalla battuta. Quando le fette della battuta sono piene, la battuta è completa!</p>
+  <p>Nei tempi in ottavi (6/8, 9/8, 12/8) ogni fetta è un battito diviso in <b>3 crome</b>. Così 6/8 occupa metà torta, 9/8 3 fette su 4 (come il 3/4) e 12/8 la torta intera: alla stessa velocità del battito durano come 2/4, 3/4 e 4/4, cambiano solo le crome, 3 per battito invece di 2.</p>
   <div class="row2" id="ptm"></div>
   <div><svg id="pie" viewBox="-60 -30 340 280" style="width:100%;max-width:340px;display:block;margin:auto;color:var(--ink)"></svg><div class="tn" id="pinfo" style="text-align:center"></div></div>
   <h3 style="margin-top:10px">Note e pause da mettere nella torta</h3><div class="cards" id="ppal"></div>
@@ -675,16 +675,17 @@ const PCOL=['#ff4f6d','#1fae9e','#ffb703','#7b61ff','#fb8500','#3a86ff','#8ac926
 let pc=[],TT={n:'4/4',num:4,den:4,tot:4,beat:1,sub:.5};
 const fmt=x=>{const w=Math.floor(x+1e-6),r=x-w,f=[[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾']].find(z=>Math.abs(z[0]-r)<.02);return w?w+(f?f[1]:''):(f?f[1]:'0')};
 const psum=()=>pc.reduce((x,t)=>x+D(t).l,0),plb=l=>l==.5?'½':l==1.5?'1½':l;
-function pieDraw(nw,msg){const m=TT.tot,bt=TT.beat,sb=TT.sub,nb=Math.round(m/bt),C=110,Rr=100,pt=(f,r)=>[C+r*Math.cos(2*Math.PI*f-Math.PI/2),C+r*Math.sin(2*Math.PI*f-Math.PI/2)];
- let g=`<circle cx="${C}" cy="${C}" r="${Rr}" fill="color-mix(in srgb,var(--ink) 8%,var(--card))"/>`,acc=0;
+function pieDraw(nw,msg){const m=TT.tot,bt=TT.beat,sb=TT.sub,nb=Math.round(m/bt),CAP=Math.max(4,nb)*bt,C=110,Rr=100,pt=(f,r)=>[C+r*Math.cos(2*Math.PI*f-Math.PI/2),C+r*Math.sin(2*Math.PI*f-Math.PI/2)];
+ let g=m>=CAP-1e-9?`<circle cx="${C}" cy="${C}" r="${Rr}" fill="color-mix(in srgb,var(--ink) 8%,var(--card))"/>`:'',acc=0;
  const sec=(fa,fb,fill,lb,op)=>{let d;if(fb-fa>.999)d=`M${C} ${C-Rr}A${Rr} ${Rr} 0 1 1 ${C-.01} ${C-Rr}Z`;else{const a=pt(fa,Rr),b=pt(fb,Rr);d=`M${C} ${C}L${a[0]} ${a[1]}A${Rr} ${Rr} 0 ${fb-fa>.5?1:0} 1 ${b[0]} ${b[1]}Z`}
-  const q=pt((fa+fb)/2,fb-fa>.999?0:62);return `<path d="${d}" fill="${fill}" opacity="${op||1}"/><text x="${q[0]}" y="${q[1]+7}" text-anchor="middle" font-weight="800" font-size="19" fill="#fff" stroke="#0005" stroke-width=".6">${lb}</text>`};
- pc.forEach((t,i)=>{const d0=D(t),f0=acc/m,f1=(acc+d0.l)/m,col=d0.rest?'#8d8aa8':PCOL[i%8];acc+=d0.l;
-  let h;if(d0.k=='hd'||d0.k=='qd'){const b=d0.l/1.5,fm=f0+b/m;h=sec(f0,fm,col,fmt(b/bt))+sec(fm,f1,col,'+'+fmt(b/2/bt),.5)}else h=sec(f0,f1,col,d0.rest?'sst':fmt(d0.l/bt));
+  const q=pt((fa+fb)/2,fb-fa>.999?0:62);return `<path d="${d}" fill="${fill}" opacity="${op||1}"${fill=='none'?' stroke="currentColor" stroke-width="5" stroke-linejoin="round"':''}/><text x="${q[0]}" y="${q[1]+7}" text-anchor="middle" font-weight="800" font-size="19" fill="#fff" stroke="#0005" stroke-width=".6">${lb}</text>`};
+ if(m<CAP-1e-9)g+=sec(0,m/CAP,'color-mix(in srgb,var(--ink) 8%,var(--card))','');
+ pc.forEach((t,i)=>{const d0=D(t),f0=acc/CAP,f1=(acc+d0.l)/CAP,col=d0.rest?'#8d8aa8':PCOL[i%8];acc+=d0.l;
+  let h;if(d0.k=='hd'||d0.k=='qd'){const b=d0.l/1.5;h=sec(f0,f0+b/CAP,col,fmt(b/bt))+sec(f0+b/CAP,f1,col,'+'+fmt(b/2/bt),.5)}else h=sec(f0,f1,col,d0.rest?'sst':fmt(d0.l/bt));
   g+=`<g id="ps${i}" class="${i==nw?'pop':''}">${h}</g>`});
- {const n=Math.round(m/sb);for(let k=0;k<n;k++){const e=pt(k/n,Rr),so=Math.abs(k*sb/bt-Math.round(k*sb/bt))<1e-6;g+=`<line x1="${C}" y1="${C}" x2="${e[0]}" y2="${e[1]}" stroke="currentColor" stroke-width="${so?3.5:1.5}" ${so?'':'stroke-dasharray="4 5" opacity=".6"'}/>`}}
- g+=`<circle cx="${C}" cy="${C}" r="${Rr}" fill="none" stroke="currentColor" stroke-width="5"/>`;
- for(let k=0;k<nb;k++){const e=pt((k+.5)/nb,114);g+=`<text x="${e[0]}" y="${e[1]+(e[1]>C+20?14:e[1]<C-20?-4:5)}" text-anchor="${e[0]<C-20?'end':e[0]>C+20?'start':'middle'}" font-size="13" font-weight="800" fill="currentColor">fetta ${k+1}</text>`}
+ {const n=Math.round(CAP/sb);for(let k=0;k<n;k++){if(k*sb>m+1e-9)continue;const e=pt(k/n,Rr),so=Math.abs(k*sb/bt-Math.round(k*sb/bt))<1e-6||Math.abs(k*sb-m)<1e-6;g+=`<line x1="${C}" y1="${C}" x2="${e[0]}" y2="${e[1]}" stroke="currentColor" stroke-width="${so?3.5:1.5}" ${so?'':'stroke-dasharray="4 5" opacity=".6"'}/>`}}
+ g+=`<circle cx="${C}" cy="${C}" r="${Rr}" fill="none" stroke="currentColor" stroke-width="${m>=CAP-1e-9?5:2}" ${m>=CAP-1e-9?'':'stroke-dasharray="6 6" opacity=".4"'}/>`;if(m<CAP-1e-9)g+=sec(0,m/CAP,'none','');
+ for(let k=0;k<nb;k++){const e=pt((k+.5)*bt/CAP,114);g+=`<text x="${e[0]}" y="${e[1]+(e[1]>C+20?14:e[1]<C-20?-4:5)}" text-anchor="${e[0]<C-20?'end':e[0]>C+20?'start':'middle'}" font-size="13" font-weight="800" fill="currentColor">fetta ${k+1}</text>`}
  $('#pie').innerHTML=g;R($('#prh'),pc,{m,sig:TT.num,den:TT.den,syl:1});const u=psum();
  $('#pinfo').textContent=msg||(u>=m?'Battuta piena: la torta è finita!':`Fette prese: ${fmt(u/bt)} su ${nb} · restano ${fmt((m-u)/bt)}`)}
 let pAuto=0;
@@ -694,7 +695,7 @@ function mini(l,m,col,bt=1,sb=.5){const C=24,Rr=21,pt=f=>[C+Rr*Math.cos(2*Math.P
  if(f>.999)g+=`<circle cx="${C}" cy="${C}" r="${Rr}" fill="${col}"/>`;else{const a=pt(0),b=pt(f);g+=`<path d="M${C} ${C}L${a[0]} ${a[1]}A${Rr} ${Rr} 0 ${f>.5?1:0} 1 ${b[0]} ${b[1]}Z" fill="${col}"/>`}
  {const n=Math.round(m/sb);for(let k=0;k<n;k++){const e=pt(k/n),so=Math.abs(k*sb/bt-Math.round(k*sb/bt))<1e-6;g+=`<line x1="${C}" y1="${C}" x2="${e[0]}" y2="${e[1]}" stroke="currentColor" stroke-width="${so?2:1}" ${so?'':'stroke-dasharray="2 2" opacity=".6"'}/>`}}
  return `<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">${g}<circle cx="${C}" cy="${C}" r="${Rr}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`}
-function palDraw(){$('#ppal').innerHTML=PPAL.map(([t,n],i)=>{const l=D(t).l;return `<button data-pa="${t}"><span style="display:flex;align-items:center;gap:6px">${N(D(t).k,1)}${mini(l,TT.tot,D(t).rest?'#8d8aa8':PCOL[i%8],TT.beat,TT.sub)}</span><span>${n}</span><small>${fmt(l/TT.beat)} ${l/TT.beat>1?'fette':'fetta'}${l>TT.tot?` · non ci sta in ${TT.n}`:''}</small></button>`}).join('')}
+function palDraw(){$('#ppal').innerHTML=PPAL.map(([t,n],i)=>{const l=D(t).l;return `<button data-pa="${t}"><span style="display:flex;align-items:center;gap:6px">${N(D(t).k,1)}${mini(l,Math.max(4,Math.round(TT.tot/TT.beat))*TT.beat,D(t).rest?'#8d8aa8':PCOL[i%8],TT.beat,TT.sub)}</span><span>${n}</span><small>${fmt(l/TT.beat)} ${l/TT.beat>1?'fette':'fetta'}${l>TT.tot?` · non ci sta in ${TT.n}`:''}</small></button>`}).join('')}
 palDraw();
 $('#ppal').addEventListener('click',ev=>{const b=ev.target.closest('[data-pa]');if(!b)return;stop();const t=b.dataset.pa,l=D(t).l,u=psum();
  if(u+l>TT.tot){pieDraw(-1,u>=TT.tot?'La torta è finita! Svuotala per ricominciare.':`Non ci sta! Restano solo ${fmt((TT.tot-u)/TT.beat)} di fetta.`);return}
@@ -711,7 +712,7 @@ $('#pdot').onclick=()=>{stop();const i=pc.length-1;if(i<0){pieDraw(-1,'Inserisci
 $('#pdel').onclick=()=>{stop();pc.pop();pieDraw()};
 $('#pclr').onclick=pieReset;
 $('#ppl').onclick=e=>{if(pc.length)playT(e.currentTarget,$('#prh'),pc,{m:TT.tot,onEv:i=>{hl($('#prh'),i);$$('#pie g').forEach(x=>x.classList.toggle('hi',x.id=='ps'+i))},onEnd:()=>$$('#pie g').forEach(x=>x.classList.remove('hi'))})};
-const TEMPI=[['2/4',2,4,2,1,.5],['3/4',3,4,3,1,.5],['4/4',4,4,4,1,.5],['5/4',5,4,5,1,.5],['2/2',2,2,4,2,1],['3/8',3,8,1.5,.5,.5],['6/8',6,8,3,1.5,.5],['9/8',9,8,4.5,1.5,.5],['12/8',12,8,6,1.5,.5]];
+const TEMPI=[['2/4',2,4,2,1,.5],['3/4',3,4,3,1,.5],['4/4',4,4,4,1,.5],['6/8',6,8,3,1.5,.5],['9/8',9,8,4.5,1.5,.5],['12/8',12,8,6,1.5,.5]];
 $('#ptm').innerHTML=TEMPI.map((x,i)=>`<button data-pt="${i}">${x[0]}</button>`).join('');
 function ptSet(i){const x=TEMPI[i];TT={n:x[0],num:x[1],den:x[2],tot:x[3],beat:x[4],sub:x[5]};$$('[data-pt]').forEach(b=>b.classList.toggle('pl',+b.dataset.pt==i));pieReset()}
 $$('[data-pt]').forEach(b=>b.onclick=()=>ptSet(+b.dataset.pt));
