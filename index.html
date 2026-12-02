@@ -203,6 +203,7 @@ nav a.gtile.cur,:root[data-stile] nav a.gtile.cur{background:color-mix(in srgb,v
 .zoomc{gap:4px!important;padding:1px 4px!important}.zoomc button{min-height:28px!important;padding:0 9px!important;font-size:14px!important;border-width:1.5px!important;border-radius:8px!important}.zoomc output{font-size:13px;min-width:4ch;text-align:center}
 #battito .heart{width:min(140px,38vw)}#battito .big{font-size:clamp(28px,4vw,38px)}#battito .big small{font-size:15px!important}#battito .tn{font-size:15px}
 #battito .row2 button{min-height:32px;font-size:14px;padding:2px 12px}#battito .dots i{width:16px;height:16px}#battito .dots i:first-child{width:22px;height:22px}
+.ivs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.ivs .card{margin:0}.ivf{font-weight:800;font-size:15px;color:var(--mut)}.ivl{display:flex;flex-direction:column;gap:4px 12px;font-size:14px;font-weight:700;margin:4px 0}.ivl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;font-size:14px}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto}.lab{grid-row:auto;grid-column:1/3}.row .rh,.row .dots{grid-column:1/3}.row .pl{grid-row:auto;grid-column:1/3;justify-self:start}}
 @media(prefers-reduced-motion:reduce){.heart,.tk,.dots i{transition:none}.heart.p{transform:scale(1.05)}.tk.on{transform:none}.opt.no{animation:none}}
@@ -315,6 +316,13 @@ footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;fo
  <div class="card"><h3>Le triadi sulla scala di Do</h3><p>Su ogni nota della scala di Do si costruisce una triade usando solo i tasti bianchi. Tocca e ascolta: senti la differenza tra maggiori e minori?</p><div class="cards" id="trG"></div></div>
 </section>
 
+<section class="pg" id="intervalli">
+ <div class="card"><h2>Intervalli nelle triadi</h2>
+  <p>Ogni triade si costruisce contando i <b>semitoni</b> dalla fondamentale. Il colore ci aiuta: <b style="color:#3a86ff">blu</b> la fondamentale, <b style="color:#00a6c7">ciano</b> la nota di mezzo, <b style="color:#ff4f6d">rosso</b> la quinta. Scegli la fondamentale, poi tocca ▶ per ascoltare.</p>
+  <p style="margin:0">Fondamentale:</p><div class="row2" id="ivR"></div></div>
+ <div class="ivs" id="ivG"></div>
+</section>
+
 <section class="pg" id="battuta">
  <div class="card"><h2>La battuta e il tempo</h2>
   <p>I battiti si raggruppano in <b>battute</b>, separate dalla <b>stanghetta</b>. Il primo battito di ogni battuta è <b>forte</b> (accento), gli altri sono <b>deboli</b>.</p>
@@ -406,7 +414,7 @@ footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;fo
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const PAGES=[['battito','Il Battito'],['andamenti','Andamenti (velocità)'],['figure','Figure e pause'],['ritmo','Il Ritmo'],['battuta','La battuta'],['tempo','Il tempo'],['tempi','Tempi semplici e composti'],['punto','Punto di valore'],['legatura','Legatura di valore'],['terzine','Le terzine'],['triadi','Le triadi'],['mano','Movimento della mano'],['filastrocca','Filastrocca'],['finale','Giochi ed esercitazioni']];
+const PAGES=[['battito','Il Battito'],['andamenti','Andamenti (velocità)'],['figure','Figure e pause'],['ritmo','Il Ritmo'],['battuta','La battuta'],['tempo','Il tempo'],['tempi','Tempi semplici e composti'],['punto','Punto di valore'],['legatura','Legatura di valore'],['terzine','Le terzine'],['triadi','Le triadi'],['intervalli','Intervalli nelle triadi'],['mano','Movimento della mano'],['filastrocca','Filastrocca'],['finale','Giochi ed esercitazioni']];
 const T={w:{l:4,k:'w',s:'TA-A-A-A',n:'Semibreve'},h:{l:2,k:'h',s:'TA-A',n:'Minima'},q:{l:1,k:'q',s:'TA',n:'Semiminima'},e:{l:1,k:'ee',s:'TI-TI',sub:1,n:'Due crome'},c:{l:.5,k:'c',s:'TI'},rw:{l:4,k:'rw',s:'SST',rest:1},rh:{l:2,k:'rh',s:'SST',rest:1},r:{l:1,k:'rq',s:'SST',rest:1,n:'Pausa'},rc:{l:.5,k:'rc',s:'sst',rest:1},hd:{l:3,k:'hd',s:'TA-A-A',n:'Minima puntata'},qd:{l:1.5,k:'qd',s:'TA-I',n:'Semiminima puntata'},e3:{l:1,k:'e3',s:'TI-TI-TI',sub:3},t3:{l:1,k:'t3',s:'TER-ZI-NA',sub:3}};
 const D=t=>T[t.replace('~','')];
 let bpm=90,inst='soft';
@@ -669,6 +677,30 @@ function semiSvg(r0,n,a,b){const BK=[1,3,6,8,10],W=40,wh=[],end=r0+n+(BK.include
  const w=wh.length*W+2;return `<svg viewBox="0 0 ${w} 128" style="width:100%;max-width:${w*1.1}px;display:block;margin:8px 0 2px;color:var(--ink)"><defs><marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="var(--acc)"/></marker></defs>${g}</svg><div style="font-weight:800">${n} semitoni = ${TONI(n)}</div>`}
 $('#smM').innerHTML=semiSvg(60,4,'Do','Mi');$('#smm').innerHTML=semiSvg(60,3,'Do','Mi♭');
 trDraw();
+
+/* intervalli nelle triadi */
+{const IVC={blu:'#3a86ff',ciano:'#00a6c7',rosso:'#ff4f6d'};
+ const IV=[['Maggiore','1 - 3 - 5',[['1','fondamentale',0],['3','terza maggiore',4],['5','quinta giusta',7]]],
+ ['Minore','1 - ♭3 - 5',[['1','fondamentale',0],['b3','terza minore',3],['5','quinta giusta',7]]],
+ ['Diminuita','1 - ♭3 - ♭5',[['1','fondamentale',0],['b3','terza minore',3],['b5','quinta diminuita',6]]],
+ ['Aumentata','1 - 3 - ♯5',[['1','fondamentale',0],['3','terza maggiore',4],['#5','quinta aumentata',8]]],
+ ['Sospesa 2 (sus2)','1 - 2 - 5',[['1','fondamentale',0],['2','seconda maggiore',2],['5','quinta giusta',7]]],
+ ['Sospesa 4 (sus4)','1 - 4 - 5',[['1','fondamentale',0],['4','quarta giusta',5],['5','quinta giusta',7]]]];
+ const COL=[IVC.blu,IVC.ciano,IVC.rosso];let ivr=0;
+ const nm=(r,g,se)=>{const L=(r+parseInt(g.replace(/[b#]/,''))-1),l=L%7,nat=NMI[l]+12*Math.floor(L/7);return NM[l]+accS(NMI[r]+se-nat)};
+ function ruler(r,P,hi){const W=24;let g='';for(let k=0;k<=12;k++){const j=P.findIndex(p=>p[2]==k),c=j>=0?COL[j]:null;
+   g+=`<rect x="${1+k*W}" y="18" width="${W-2}" height="30" rx="6" fill="${c?c:'none'}" fill-opacity="${c?(hi==null||hi==j||hi==3?1:.35):0}" stroke="${c||'currentColor'}" stroke-opacity="${c?1:.3}" stroke-width="2"/><text x="${1+k*W+W/2-1}" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="${c?'#fff':'currentColor'}" opacity="${c?1:.5}">${k}</text>`;
+   if(c)g+=`<text x="${1+k*W+W/2-1}" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="${c}">${nm(r,P[j][0],k)}</text>`}
+  return `<svg viewBox="0 0 314 70" style="width:100%;max-width:380px;display:block;color:var(--ink)"><text x="0" y="12" font-size="11" font-weight="700" fill="currentColor" opacity=".6">semitoni dalla fondamentale</text>${g}</svg>`}
+ function ivDraw(hc,hi){$('#ivR').innerHTML=NM.map((n,i)=>`<button data-ivr="${i}"${i==ivr?' class="pl"':''}>${n}</button>`).join('');
+  $$('[data-ivr]').forEach(b=>b.onclick=()=>{ivr=+b.dataset.ivr;ivDraw()});
+  $('#ivG').innerHTML=IV.map(([n,f,P],c)=>`<div class="card"><h3>${NM[ivr]} ${n.toLowerCase().replace('sospesa','sospesa')}</h3><div class="ivf">${f} · ${P.map(p=>nm(ivr,p[0],p[2])).join(' – ')}</div>${ruler(ivr,P,c==hc?hi:null)}<div class="ivl">${P.map((p,j)=>`<span><i style="background:${COL[j]}"></i>${p[1]}: ${p[2]} semitoni</span>`).join('')}</div><div class="row2" style="margin:4px 0 0"><button class="pl" data-iva="${c}">▶ Arpeggio</button><button class="pl" data-ivc="${c}">▶ Accordo</button></div></div>`).join('');
+  $$('[data-iva]').forEach(b=>b.onclick=()=>ivPlay(+b.dataset.iva,1));$$('[data-ivc]').forEach(b=>b.onclick=()=>ivPlay(+b.dataset.ivc,0))}
+ let tm=[];function ivPlay(c,arp){stop();tm.forEach(clearTimeout);tm=[];const a=A(),g=a.createGain();g.connect(a.destination);const P=IV[c][2],t0=a.currentTime+.05,st=arp?.55:0,base=60+NMI[ivr];
+  P.forEach((p,i)=>{tone(g,t0+i*st,arp?1.6-i*.3:1.6,frq(base+p[2]));tm.push(setTimeout(()=>ivDraw(c,arp?i:3),(i*st+.05)*1000))});
+  if(arp){P.forEach(p=>tone(g,t0+3*st,1.4,frq(base+p[2])));tm.push(setTimeout(()=>ivDraw(c,3),(3*st+.05)*1000))}
+  tm.push(setTimeout(()=>ivDraw(),(3*st+1.7)*1000))}
+ ivDraw()}
 
 /* torta */
 const PCOL=['#ff4f6d','#1fae9e','#ffb703','#7b61ff','#fb8500','#3a86ff','#8ac926','#f15bb5'];
@@ -1022,7 +1054,7 @@ $('#qnew').onclick=newQ;lvSet(0);
  $('#gfN').onclick=nx;$('#gfR').onclick=menu;menu()}
 
 /* navigazione */
-$('#nav').innerHTML=PAGES.map(([h,t],i)=>`${i==11?'<span class="sep"></span>':''}<a href="#${h}"${h=='finale'?' class="gtile"':''}><b>${h=='finale'?'★':i+1}</b>${t}${h=='finale'?'<small>giochi, ascolto, componi</small>':''}</a>`).join('');
+$('#nav').innerHTML=PAGES.map(([h,t],i)=>`${h=='mano'?'<span class="sep"></span>':''}<a href="#${h}"${h=='finale'?' class="gtile"':''}><b>${h=='finale'?'★':i+1}</b>${t}${h=='finale'?'<small>giochi, ascolto, componi</small>':''}</a>`).join('');
 function show(){stop();let h=location.hash.slice(1);if(!PAGES.some(p=>p[0]==h))h='battito';
  $$('.pg').forEach(s=>s.hidden=s.id!=h);$$('#'+h+' .rh').forEach(ties);$$('#nav a').forEach(a=>a.classList.toggle('cur',a.hash=='#'+h));
  const i=PAGES.findIndex(p=>p[0]==h),n=PAGES[i+1];$('#nx').innerHTML=n?`<a class="nxt" href="#${n[0]}">Prossima lezione: ${n[1]} →</a>`:'';scrollTo(0,0)}
