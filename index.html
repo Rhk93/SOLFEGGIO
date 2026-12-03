@@ -404,6 +404,248 @@ footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;fo
   <p>Tanti giochini per diventare campioni del ritmo! Scegli un gioco oppure fai la <b>Partita mista</b> con tutti i giochi insieme.</p>
   <div class="tn" id="gfP"></div>
   <div id="gfA"></div>
+  <div id="gfBR" hidden><iframe title="Batti il Ritmo!" style="width:100%;height:max(620px,calc(100vh - 140px));border:0;border-radius:18px;display:block" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;it&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Batti il Ritmo!&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-rounded,&quot;Arial Rounded MT Bold&quot;,&quot;Trebuchet MS&quot;,Verdana,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;transition:background .4s}
+body[data-t=arcobaleno]{--bg:linear-gradient(135deg,#ffe1f0,#fff5c4 45%,#d6f4ff);--card:#fff;--ink:#1d1b3a;--acc:#ff4f8b;--acc2:#2f8ff5;--hl:#ff2d6f;--soft:#fff0f7;--chip:#f3eefe}
+body[data-t=spazio]{--bg:radial-gradient(circle at 30% 20%,#3a3590,#0b0b26 70%);--card:#17173f;--ink:#f6f3ff;--acc:#ffcc33;--acc2:#8c6cff;--hl:#ffd23f;--soft:#24245a;--chip:#2c2c66}
+body[data-t=giungla]{--bg:linear-gradient(160deg,#d9f7c4,#9bdc7a);--card:#fffdf4;--ink:#1f3315;--acc:#ff8c1a;--acc2:#2e9e4f;--hl:#ff6a00;--soft:#f1fbe6;--chip:#e6f5d8}
+body[data-t=mare]{--bg:linear-gradient(180deg,#d4f4ff,#6fcaf0);--card:#fbfeff;--ink:#05324a;--acc:#ff7a59;--acc2:#0090c0;--hl:#ff5733;--soft:#e8f8ff;--chip:#dcf3fc}
+body[data-t=dolci]{--bg:linear-gradient(135deg,#ffd3e7,#e6d4ff);--card:#fff;--ink:#4a1942;--acc:#d13fa6;--acc2:#ff7aa2;--hl:#e5007d;--soft:#fff0f8;--chip:#f9e3f3}
+body[data-t=natale]{--bg:linear-gradient(160deg,#c3102b,#0d6b3c);--card:#fffaf0;--ink:#2a0b0b;--acc:#d62828;--acc2:#1b7f3b;--hl:#e63946;--soft:#fff3e0;--chip:#fde9d3}
+#deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#deco span{position:absolute;font-size:34px;opacity:.35;animation:fl 7s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-24px) rotate(12deg)}}
+#app{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:12px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:10px}
+h1{margin:0;font-size:34px;letter-spacing:1px;color:var(--acc);text-shadow:2px 2px 0 var(--card)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border-radius:22px;padding:12px 14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+#setp{margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+#setp[hidden]{display:none}
+.srow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.srow .lbl{min-width:120px;margin:0}
+#stage{min-height:60vh}
+#score{justify-content:flex-start}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:10px}
+.lbl{font-weight:900;font-size:15px;margin-bottom:6px;opacity:.8}
+button,select{font:inherit;cursor:pointer}
+.chip{border:3px solid transparent;background:var(--chip);color:var(--ink);border-radius:14px;padding:6px 10px;font-weight:800;font-size:16px;line-height:1.1}
+.chip small{display:block;font-size:11px;opacity:.75;font-weight:700}
+.chip.sel{background:var(--acc);color:#fff;border-color:var(--ink)}
+.chip:active{transform:scale(.95)}
+select{background:var(--chip);color:var(--ink);border:none;border-radius:12px;padding:7px;font-weight:800;font-size:15px}
+.big{font-size:22px;padding:10px 18px;border-radius:18px;border:none;font-weight:900;color:#fff;background:var(--acc2);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.big.go{background:var(--acc)}
+.big:active{transform:translateY(3px);box-shadow:none}
+.player{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input[type=range]{accent-color:var(--acc);width:150px}
+.tog{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:15px;background:var(--chip);padding:6px 10px;border-radius:12px;cursor:pointer;user-select:none}
+.tog input{width:18px;height:18px;accent-color:var(--acc)}
+#stage{position:relative;padding:18px 14px 14px}
+#stagehead{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+#ts{font-size:20px;font-weight:900;background:var(--acc2);color:#fff;padding:6px 14px;border-radius:14px}
+#mascot{font-size:48px;display:inline-block}
+#mascot.hop{animation:hop .25s}
+@keyframes hop{50%{transform:translateY(-14px) scale(1.12)}}
+#score{display:flex;flex-wrap:wrap;row-gap:18px;align-items:flex-end}
+.ms{position:relative;cursor:pointer;border-radius:14px;transition:background .2s}
+.ms:hover{background:var(--soft)}
+.ms.play{background:var(--soft);box-shadow:inset 0 -5px 0 var(--acc2)}
+.ms.eco{animation:eco .6s infinite alternate}
+@keyframes eco{to{background:var(--soft);box-shadow:inset 0 0 0 4px var(--acc)}}
+.ms .num{position:absolute;top:0;left:6px;font-size:13px;font-weight:900;opacity:.5}
+svg .stf{stroke:var(--ink);stroke-width:2.5}
+svg .bm{fill:var(--ink)}
+svg .lab{font-weight:900;font-size:23px;fill:currentColor;text-anchor:middle;font-family:inherit}
+svg .lab.rs{font-size:16px;font-style:italic;opacity:.6}
+svg .tsn{font-weight:900;font-size:30px;fill:var(--ink);text-anchor:middle;font-family:Georgia,serif}
+.ev{transition:color .1s}
+.ev.on{color:var(--hl)!important}
+.ev text,.ev{transform-box:fill-box;transform-origin:center}
+.ev.on text{transform:scale(1.3)}
+.col .ev.on{filter:drop-shadow(0 0 6px rgba(0,0,0,.5))}
+#bigmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:90px;font-weight:900;color:var(--acc);text-shadow:4px 4px 0 var(--card),-2px -2px 0 var(--card);pointer-events:none;white-space:nowrap;z-index:5}
+#bigmsg.pop{animation:pop .45s}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}60%{transform:translate(-50%,-50%) scale(1.15)}}
+.hint{text-align:center;font-weight:800;opacity:.7;margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:26px;padding:18px;max-width:900px;width:100%;max-height:95vh;overflow:auto;position:relative}
+.mbox h2{margin:0 0 6px;color:var(--acc)}
+.x{position:absolute;right:12px;top:10px;border:none;background:var(--chip);color:var(--ink);font-size:22px;border-radius:50%;width:44px;height:44px;font-weight:900}
+.prow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+.pie{width:300px;height:300px}
+.sl{transform-origin:135px 135px;animation:slin .5s backwards;animation-delay:var(--d)}
+@keyframes slin{from{transform:scale(0) rotate(-40deg);opacity:0}}
+.sl.on{transform:scale(1.07)}
+.sl .pl{font-weight:900;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:3px}
+.leg{display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:16px}
+.leg span{display:inline-block;width:20px;height:20px;border-radius:6px;vertical-align:middle;margin-right:6px}
+.eq{font-size:24px;font-weight:900;text-align:center;margin:12px 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.eq b{color:#fff;padding:3px 9px;border-radius:10px}
+.mmeas{display:flex;justify-content:center;overflow-x:auto}
+footer{text-align:center;font-size:13px;font-weight:700;opacity:.75;margin:14px 0 4px}
+body[data-t=natale] footer,body[data-t=spazio] footer{color:#fff}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body data-t=&quot;arcobaleno&quot;&gt;
+&lt;div id=&quot;app&quot;&gt;
+&lt;header&gt;
+  &lt;h1&gt;👏 Batti il Ritmo!&lt;/h1&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;button class=&quot;big go&quot; id=&quot;dice&quot;&gt;🎲 Ritmo nuovo!&lt;/button&gt;
+    &lt;button class=&quot;chip&quot; id=&quot;exm&quot;&gt;◀&lt;/button&gt;&lt;span id=&quot;exn&quot; style=&quot;font-weight:900;font-size:20px;min-width:100px;text-align:center&quot;&gt;&lt;/span&gt;&lt;button class=&quot;chip&quot; id=&quot;exp&quot;&gt;▶&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;button class=&quot;chip&quot; id=&quot;set&quot;&gt;⚙️ Impostazioni&lt;/button&gt;
+    &lt;button class=&quot;chip&quot; id=&quot;nm&quot; title=&quot;Note più piccole&quot;&gt;♪−&lt;/button&gt;&lt;button class=&quot;chip&quot; id=&quot;np&quot; title=&quot;Note più grandi&quot;&gt;♪+&lt;/button&gt;
+    &lt;button class=&quot;chip&quot; id=&quot;zm&quot; title=&quot;Rimpicciolisci&quot;&gt;A−&lt;/button&gt;
+    &lt;button class=&quot;chip&quot; id=&quot;zr&quot; title=&quot;Dimensione normale&quot;&gt;100%&lt;/button&gt;
+    &lt;button class=&quot;chip&quot; id=&quot;zp&quot; title=&quot;Ingrandisci&quot;&gt;A+&lt;/button&gt;
+    &lt;button class=&quot;chip&quot; id=&quot;fs&quot; title=&quot;Schermo intero&quot;&gt;⛶&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;div class=&quot;card&quot; id=&quot;setp&quot; hidden&gt;
+  &lt;div class=&quot;srow&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;🎼 Tempo&lt;/span&gt;&lt;div class=&quot;row&quot; id=&quot;meters&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;srow&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;⭐ Difficoltà&lt;/span&gt;&lt;div class=&quot;row&quot; id=&quot;levels&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;srow&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;🎨 Tema&lt;/span&gt;&lt;div class=&quot;row&quot; id=&quot;themes&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card&quot; id=&quot;stage&quot;&gt;
+  &lt;div id=&quot;stagehead&quot;&gt;&lt;span id=&quot;ts&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div id=&quot;score&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;hint&quot;&gt;👆 Tocca una battuta per vedere la sua torta 🥧&lt;/div&gt;
+&lt;/div&gt;
+&lt;footer&gt;Copyright © Ignazio Paolicelli&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;modal&quot; id=&quot;pm&quot; hidden&gt;&lt;div class=&quot;mbox&quot; id=&quot;pmb&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;script&gt;
+const $=s=&gt;document.querySelector(s);
+const UN={w:16,h:8,q:4,e:2,s:1,qd:6};
+const LAB={w:&#x27;TA-A-A-A&#x27;,h:&#x27;TA-A&#x27;,q:&#x27;TA&#x27;,e:&#x27;TI&#x27;,qd:&#x27;TA-I&#x27;};
+const NAME={w:&#x27;semibreve&#x27;,h:&#x27;minima&#x27;,q:&#x27;semiminima&#x27;,e:&#x27;croma&#x27;,s:&#x27;semicroma&#x27;,qd:&#x27;semiminima puntata&#x27;};
+const TC={w:&#x27;#9b5de5&#x27;,h:&#x27;#1982c4&#x27;,q:&#x27;#8ac926&#x27;,e:&#x27;#ff595e&#x27;,s:&#x27;#ffb703&#x27;,qd:&#x27;#00a6a6&#x27;};
+const METERS={&#x27;2/4&#x27;:{n:2,d:4,b:2,c:0,t:&#x27;binario&#x27;},&#x27;3/4&#x27;:{n:3,d:4,b:3,c:0,t:&#x27;ternario&#x27;},&#x27;4/4&#x27;:{n:4,d:4,b:4,c:0,t:&#x27;quaternario&#x27;},
+&#x27;6/8&#x27;:{n:6,d:8,b:2,c:1,t:&#x27;binario composto&#x27;},&#x27;9/8&#x27;:{n:9,d:8,b:3,c:1,t:&#x27;ternario composto&#x27;},&#x27;12/8&#x27;:{n:12,d:8,b:4,c:1,t:&#x27;quaternario composto&#x27;}};
+// [cella, battiti, livello, peso]
+const SC=[[&#x27;q&#x27;,1,1,5],[&#x27;e e&#x27;,1,1,4],[&#x27;qr&#x27;,1,1,1.2],[&#x27;h&#x27;,2,2,2.5],[&#x27;e er&#x27;,1,2,1],[&#x27;er e&#x27;,1,2,1],[&#x27;hr&#x27;,2,3,.6],[&#x27;w&#x27;,4,2,1],
+[&#x27;s s e&#x27;,1,3,1.6],[&#x27;e s s&#x27;,1,3,1.6],[&#x27;s s s s&#x27;,1,3,1.6],[&#x27;e q e&#x27;,2,4,1.5],[&#x27;er s s&#x27;,1,4,1],[&#x27;s s er&#x27;,1,4,.8],[&#x27;wr&#x27;,4,4,.2]];
+const CC=[[&#x27;e e e&#x27;,1,1,4],[&#x27;q e&#x27;,1,1,3],[&#x27;qd&#x27;,1,1,2.5],[&#x27;e q&#x27;,1,2,2],[&#x27;qdr&#x27;,1,2,1],[&#x27;er e e&#x27;,1,2,1],[&#x27;e e er&#x27;,1,2,.8],
+[&#x27;s s e e&#x27;,1,3,1.5],[&#x27;e s s e&#x27;,1,3,1.2],[&#x27;e e s s&#x27;,1,3,1.2],[&#x27;s s s s e&#x27;,1,4,1],[&#x27;s s s s s s&#x27;,1,4,1],[&#x27;e er e&#x27;,1,4,1],[&#x27;q er&#x27;,1,4,.8]];
+const LEVELS=[[1,&#x27;⭐&#x27;,&#x27;Facile&#x27;],[2,&#x27;⭐⭐&#x27;,&#x27;Medio&#x27;],[3,&#x27;⭐⭐⭐&#x27;,&#x27;Difficile&#x27;],[4,&#x27;🏆&#x27;,&#x27;Campione&#x27;]];
+const THEMES={arcobaleno:[&#x27;🌈&#x27;,&#x27;🦄&#x27;,[&#x27;🌈&#x27;,&#x27;⭐&#x27;,&#x27;🎈&#x27;,&#x27;🌸&#x27;,&#x27;🎵&#x27;]],spazio:[&#x27;🚀&#x27;,&#x27;👽&#x27;,[&#x27;⭐&#x27;,&#x27;🪐&#x27;,&#x27;🚀&#x27;,&#x27;✨&#x27;,&#x27;🌙&#x27;]],giungla:[&#x27;🦁&#x27;,&#x27;🐵&#x27;,[&#x27;🌴&#x27;,&#x27;🦜&#x27;,&#x27;🍌&#x27;,&#x27;🐒&#x27;,&#x27;🌿&#x27;]],
+mare:[&#x27;🐠&#x27;,&#x27;🐬&#x27;,[&#x27;🐠&#x27;,&#x27;🐚&#x27;,&#x27;🌊&#x27;,&#x27;🐙&#x27;,&#x27;🫧&#x27;]],dolci:[&#x27;🍭&#x27;,&#x27;🧁&#x27;,[&#x27;🍭&#x27;,&#x27;🍬&#x27;,&#x27;🍩&#x27;,&#x27;🧁&#x27;,&#x27;🍓&#x27;]],natale:[&#x27;🎄&#x27;,&#x27;🎅&#x27;,[&#x27;❄️&#x27;,&#x27;🎁&#x27;,&#x27;🎄&#x27;,&#x27;⭐&#x27;,&#x27;🔔&#x27;]]};
+let S={meter:&#x27;2/4&#x27;,lvl:1,nb:4,ex:1,rand:null,ns:1,theme:&#x27;arcobaleno&#x27;,zoom:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem(&#x27;battiRitmo&#x27;)||&#x27;{}&#x27;));S.rand=null}catch(e){}
+S.nb=8;
+const save=()=&gt;{try{localStorage.setItem(&#x27;battiRitmo&#x27;,JSON.stringify(S))}catch(e){}};
+let MEAS=[];
+
+function rngF(a){return()=&gt;{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a&gt;&gt;&gt;15,1|a);t=t+Math.imul(t^t&gt;&gt;&gt;7,61|t)^t;return((t^t&gt;&gt;&gt;14)&gt;&gt;&gt;0)/4294967296}}
+function mkCell(spec,g){let sc=0;return spec.split(&#x27; &#x27;).map(tok=&gt;{const r=tok.endsWith(&#x27;r&#x27;),n=r?tok.slice(0,-1):tok,e={n,r,u:UN[n],g};
+ e.lab=r?&#x27;sst&#x27;:n===&#x27;s&#x27;?(sc++%2?&#x27;RI&#x27;:&#x27;TI&#x27;):LAB[n];return e})}
+function pick(rng,arr,L){const ws=arr.map(c=&gt;c[3]*(c[2]===L&amp;&amp;L&gt;1?1.7:1));let r=rng()*ws.reduce((a,b)=&gt;a+b,0);for(let i=0;i&lt;arr.length;i++){r-=ws[i];if(r&lt;=0)return arr[i]}return arr[arr.length-1]}
+function genMeasure(rng,M,L){for(let k=0;k&lt;60;k++){const ev=[];let b=0,g=0;const pool=(M.c?CC:SC).filter(c=&gt;c[2]&lt;=L);
+ while(b&lt;M.b){const ok=pool.filter(c=&gt;c[1]&lt;=M.b-b&amp;&amp;(c[1]&lt;2||(c[1]===4?b===0:(M.b===3||b%2===0))));const c=pick(rng,ok,L);ev.push(...mkCell(c[0],g++));b+=c[1]}
+ if(ev.filter(e=&gt;!e.r).length&gt;=Math.min(2,ev.length))return{ev}}return{ev:mkCell(M.c?&#x27;q e&#x27;:&#x27;q&#x27;,0)}}
+function gen(){const M=METERS[S.meter];const seed=S.rand??(Object.keys(METERS).indexOf(S.meter)*7919+S.lvl*1013+S.ex*97+S.nb*13);
+ const rng=rngF(seed);MEAS=[];for(let i=0;i&lt;S.nb;i++)MEAS.push(genMeasure(rng,M,S.lvl));render()}
+
+// ---------- disegno ----------
+const Y=62;
+const evW=e=&gt;e.n===&#x27;s&#x27;?40:26+e.u*10;
+function measureSVG(m,mi,col,first,sc=1.45){
+ const M=METERS[S.meter];let x=first?60:16;const P=[],pos=[];
+ m.ev.forEach(e=&gt;{pos.push(x+(e.u&gt;=8?18:14));x+=evW(e)});const W=x+8;
+ const sx=i=&gt;pos[i]+8.5;
+ const flags={};const B=[];let i=0;const bm=e=&gt;!e.r&amp;&amp;(e.n===&#x27;e&#x27;||e.n===&#x27;s&#x27;);
+ while(i&lt;m.ev.length){if(!bm(m.ev[i])){i++;continue}let j=i;while(j+1&lt;m.ev.length&amp;&amp;bm(m.ev[j+1])&amp;&amp;m.ev[j+1].g===m.ev[i].g)j++;
+  if(j===i)flags[i]=1;else{B.push(`&lt;rect x=&quot;${sx(i)-1.3}&quot; y=&quot;${Y-50}&quot; width=&quot;${sx(j)-sx(i)+2.6}&quot; height=&quot;7&quot;/&gt;`);
+   for(let k=i;k&lt;j;k++)if(m.ev[k].n===&#x27;s&#x27;&amp;&amp;m.ev[k+1].n===&#x27;s&#x27;)B.push(`&lt;rect x=&quot;${sx(k)-1.3}&quot; y=&quot;${Y-39}&quot; width=&quot;${sx(k+1)-sx(k)+2.6}&quot; height=&quot;6&quot;/&gt;`)}i=j+1}
+ P.push(`&lt;line class=&quot;stf&quot; x1=&quot;0&quot; y1=&quot;${Y}&quot; x2=&quot;${W}&quot; y2=&quot;${Y}&quot;/&gt;&lt;line class=&quot;stf&quot; x1=&quot;${W-2}&quot; y1=&quot;${Y-24}&quot; x2=&quot;${W-2}&quot; y2=&quot;${Y+24}&quot;/&gt;`);
+ if(first)P.push(`&lt;text class=&quot;tsn&quot; x=&quot;28&quot; y=&quot;${Y-6}&quot;&gt;${M.n}&lt;/text&gt;&lt;text class=&quot;tsn&quot; x=&quot;28&quot; y=&quot;${Y+26}&quot;&gt;${M.d}&lt;/text&gt;`);
+ m.ev.forEach((e,i)=&gt;{const cx=pos[i],c=col?TC[e.n]:&#x27;var(--ink)&#x27;;let s=&#x27;&#x27;;
+  if(e.r){s=restSVG(e.n,cx)}else{const fill=[&#x27;q&#x27;,&#x27;e&#x27;,&#x27;s&#x27;,&#x27;qd&#x27;].includes(e.n);
+   s+=`&lt;ellipse cx=&quot;${cx}&quot; cy=&quot;${Y}&quot; rx=&quot;${e.n===&#x27;w&#x27;?11.5:9.5}&quot; ry=&quot;7&quot; transform=&quot;rotate(${e.n===&#x27;w&#x27;?-10:-22} ${cx} ${Y})&quot; fill=&quot;${fill?&#x27;currentColor&#x27;:&#x27;none&#x27;}&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;${fill?1:3}&quot;/&gt;`;
+   if(e.n!==&#x27;w&#x27;)s+=`&lt;line x1=&quot;${cx+8.5}&quot; y1=&quot;${Y-3}&quot; x2=&quot;${cx+8.5}&quot; y2=&quot;${Y-47}&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot;/&gt;`;
+   if(flags[i]){s+=flag(cx+8.5,Y-47);if(e.n===&#x27;s&#x27;)s+=flag(cx+8.5,Y-37)}
+   if(e.n===&#x27;qd&#x27;)s+=`&lt;circle cx=&quot;${cx+17}&quot; cy=&quot;${Y-5}&quot; r=&quot;3.3&quot; fill=&quot;currentColor&quot;/&gt;`}
+  s+=`&lt;text class=&quot;lab${e.r?&#x27; rs&#x27;:&#x27;&#x27;}&quot; x=&quot;${cx+(e.r?0:3)}&quot; y=&quot;${Y+50}&quot;&gt;${e.lab}&lt;/text&gt;`;
+  P.push(`&lt;g class=&quot;ev k${mi}_${i}&quot; style=&quot;color:${c}&quot;&gt;${s}&lt;/g&gt;`)});
+ return `&lt;svg ${col?&#x27;class=&quot;col&quot;&#x27;:&#x27;&#x27;} width=&quot;${W*sc}&quot; height=&quot;${125*sc}&quot; viewBox=&quot;0 0 ${W} 125&quot;&gt;${P.join(&#x27;&#x27;)}&lt;g class=&quot;bm&quot;${col?&#x27; style=&quot;fill:#555&quot;&#x27;:&#x27;&#x27;}&gt;${B.join(&#x27;&#x27;)}&lt;/g&gt;&lt;/svg&gt;`}
+const flag=(x,y)=&gt;`&lt;path d=&quot;M${x} ${y} C${x+3} ${y+9},${x+15} ${y+12},${x+10} ${y+27}&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;3.2&quot;/&gt;`;
+function restSVG(n,x){const st=&#x27;fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&#x27;;
+ const e8=(x,y)=&gt;`&lt;circle cx=&quot;${x-3}&quot; cy=&quot;${y}&quot; r=&quot;4&quot; fill=&quot;currentColor&quot;/&gt;&lt;path d=&quot;M${x-4} ${y+3} Q${x+2} ${y+6} ${x+7} ${y-2} L${x} ${y+22}&quot; ${st} stroke-width=&quot;3&quot;/&gt;`;
+ if(n===&#x27;q&#x27;||n===&#x27;qd&#x27;)return `&lt;path d=&quot;M${x-3} ${Y-24} L${x+5} ${Y-13} L${x-3} ${Y-3} L${x+6} ${Y+8} C${x-5} ${Y+3},${x-5} ${Y+13},${x+2} ${Y+17}&quot; ${st} stroke-width=&quot;4&quot;/&gt;`+(n===&#x27;qd&#x27;?`&lt;circle cx=&quot;${x+13}&quot; cy=&quot;${Y-5}&quot; r=&quot;3.3&quot; fill=&quot;currentColor&quot;/&gt;`:&#x27;&#x27;);
+ if(n===&#x27;e&#x27;)return e8(x,Y-12);
+ if(n===&#x27;s&#x27;)return e8(x+3,Y-20)+e8(x,Y-8);
+ if(n===&#x27;h&#x27;)return `&lt;rect x=&quot;${x-10}&quot; y=&quot;${Y-9}&quot; width=&quot;20&quot; height=&quot;9&quot; fill=&quot;currentColor&quot;/&gt;`;
+ return `&lt;rect x=&quot;${x-10}&quot; y=&quot;${Y}&quot; width=&quot;20&quot; height=&quot;9&quot; fill=&quot;currentColor&quot;/&gt;`}
+
+function render(){const M=METERS[S.meter];
+ $(&#x27;#score&#x27;).innerHTML=MEAS.map((m,i)=&gt;`&lt;div class=&quot;ms&quot; data-m=&quot;${i}&quot;&gt;&lt;span class=&quot;num&quot;&gt;${i+1}&lt;/span&gt;${measureSVG(m,i,false,i===0,1.45*S.ns)}&lt;/div&gt;`).join(&#x27;&#x27;);
+ $(&#x27;#ts&#x27;).textContent=`${S.meter} · tempo ${M.t}`;
+ $(&#x27;#exn&#x27;).textContent=S.rand!=null?&#x27;🎲 Casuale&#x27;:&#x27;N. &#x27;+S.ex;}
+
+// ---------- torta ----------
+const gcd=(a,b)=&gt;b?gcd(b,a%b):a;
+const frac=u=&gt;{const g=gcd(u,16);return u===16?&#x27;1&#x27;:`${u/g}/${16/g}`};
+function pieSVG(m,mi){const T=m.ev.reduce((a,e)=&gt;a+e.u,0),R=122,C=135;let a0=-Math.PI/2;
+ let o=`&lt;svg class=&quot;pie&quot; viewBox=&quot;0 0 270 270&quot;&gt;&lt;defs&gt;&lt;pattern id=&quot;stp&quot; width=&quot;12&quot; height=&quot;12&quot; patternUnits=&quot;userSpaceOnUse&quot; patternTransform=&quot;rotate(45)&quot;&gt;&lt;rect width=&quot;5&quot; height=&quot;12&quot; fill=&quot;#fff&quot; opacity=&quot;.5&quot;/&gt;&lt;/pattern&gt;&lt;/defs&gt;`;
+ m.ev.forEach((e,i)=&gt;{const a1=a0+2*Math.PI*e.u/T,col=TC[e.n];let d,lx,ly;
+  if(m.ev.length===1){d=`M${C-R} ${C} a${R} ${R} 0 1 0 ${2*R} 0 a${R} ${R} 0 1 0 ${-2*R} 0`;lx=C;ly=C}
+  else{const p=a=&gt;`${(C+R*Math.cos(a)).toFixed(1)} ${(C+R*Math.sin(a)).toFixed(1)}`;d=`M${C} ${C} L${p(a0)} A${R} ${R} 0 ${a1-a0&gt;Math.PI?1:0} 1 ${p(a1)} Z`;
+   const am=(a0+a1)/2,rr=e.u/T&lt;.13?R*.72:R*.6;lx=C+rr*Math.cos(am);ly=C+rr*Math.sin(am)}
+  const fs=e.u/T&lt;.1?12:e.u/T&lt;.2?17:22;
+  o+=`&lt;g class=&quot;sl k${mi}_${i}&quot; style=&quot;--d:${(i*.22).toFixed(2)}s&quot;&gt;&lt;path d=&quot;${d}&quot; fill=&quot;${col}&quot; stroke=&quot;#fff&quot; stroke-width=&quot;3&quot;/&gt;${e.r?`&lt;path d=&quot;${d}&quot; fill=&quot;url(#stp)&quot;/&gt;`:&#x27;&#x27;}
+  &lt;text class=&quot;pl&quot; x=&quot;${lx}&quot; y=&quot;${ly}&quot; font-size=&quot;${fs}&quot;&gt;${e.lab}&lt;/text&gt;&lt;text class=&quot;pl&quot; x=&quot;${lx}&quot; y=&quot;${ly+fs*.95}&quot; font-size=&quot;${fs*.7}&quot;&gt;${frac(e.u)}&lt;/text&gt;&lt;/g&gt;`;a0=a1});
+ return o+&#x27;&lt;/svg&gt;&#x27;}
+function openPie(mi){const m=MEAS[mi],M=METERS[S.meter],T=m.ev.reduce((a,e)=&gt;a+e.u,0);
+ $(&#x27;#pmb&#x27;).innerHTML=`&lt;button class=&quot;x&quot; id=&quot;px&quot;&gt;✕&lt;/button&gt;&lt;h2&gt;🥧 Battuta n. ${mi+1} · ${S.meter}&lt;/h2&gt;
+ &lt;div class=&quot;mmeas&quot;&gt;${measureSVG(m,mi,true,true,1.6)}&lt;/div&gt;
+ &lt;div class=&quot;prow&quot;&gt;${pieSVG(m,mi)}&lt;div class=&quot;leg&quot;&gt;${m.ev.map((e,i)=&gt;`&lt;div&gt;&lt;span style=&quot;background:${TC[e.n]}&quot;&gt;&lt;/span&gt;${e.r?&#x27;Pausa di &#x27;+NAME[e.n]:NAME[e.n][0].toUpperCase()+NAME[e.n].slice(1)} · &lt;b&gt;${e.lab}&lt;/b&gt; · ${frac(e.u)}&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;eq&quot;&gt;${m.ev.map((e,i)=&gt;`&lt;b style=&quot;background:${TC[e.n]}&quot;&gt;${frac(e.u)}&lt;/b&gt;`).join(&#x27;&lt;span&gt;+&lt;/span&gt;&#x27;)}&lt;span&gt;=&lt;/span&gt;&lt;b style=&quot;background:var(--ink);color:var(--card)&quot;&gt;${T/(16/M.d)}/${M.d}&lt;/b&gt;&lt;/div&gt;
+ &lt;div class=&quot;row&quot; style=&quot;justify-content:center&quot;&gt;&lt;button class=&quot;big&quot; id=&quot;pagain&quot;&gt;🥧 Rifai la torta&lt;/button&gt;&lt;/div&gt;`;
+ $(&#x27;#pm&#x27;).hidden=false;
+ $(&#x27;#px&#x27;).onclick=closePie;
+ $(&#x27;#pagain&#x27;).onclick=()=&gt;{const p=$(&#x27;.pie&#x27;);p.outerHTML=pieSVG(m,mi)}}
+function closePie(){$(&#x27;#pm&#x27;).hidden=true}
+$(&#x27;#pm&#x27;).onclick=e=&gt;{if(e.target.id===&#x27;pm&#x27;)closePie()};
+
+// ---------- interfaccia ----------
+function chips(id,items,key,after){const el=$(id);el.innerHTML=items.map(([v,a,b])=&gt;`&lt;button class=&quot;chip${S[key]==v?&#x27; sel&#x27;:&#x27;&#x27;}&quot; data-v=&quot;${v}&quot;&gt;${a}${b?`&lt;small&gt;${b}&lt;/small&gt;`:&#x27;&#x27;}&lt;/button&gt;`).join(&#x27;&#x27;);
+ el.onclick=e=&gt;{const b=e.target.closest(&#x27;button&#x27;);if(!b)return;let v=b.dataset.v;S[key]=typeof S[key]===&#x27;number&#x27;?+v:v;
+  el.querySelectorAll(&#x27;.chip&#x27;).forEach(x=&gt;x.classList.toggle(&#x27;sel&#x27;,x===b));save();after&amp;&amp;after()}}
+chips(&#x27;#meters&#x27;,Object.entries(METERS).map(([k,m])=&gt;[k,k,m.t]),&#x27;meter&#x27;,()=&gt;{S.rand=null;gen()});
+chips(&#x27;#levels&#x27;,LEVELS,&#x27;lvl&#x27;,()=&gt;{S.rand=null;gen()});
+chips(&#x27;#themes&#x27;,Object.keys(THEMES).map(k=&gt;[k,k[0].toUpperCase()+k.slice(1)]),&#x27;theme&#x27;,theme);
+function theme(){document.body.dataset.t=S.theme;const T=THEMES[S.theme];
+}
+$(&#x27;#exm&#x27;).onclick=()=&gt;{S.rand=null;S.ex=Math.max(1,S.ex-1);save();gen()};
+$(&#x27;#exp&#x27;).onclick=()=&gt;{S.rand=null;S.ex++;save();gen()};
+$(&#x27;#dice&#x27;).onclick=()=&gt;{S.rand=Math.floor(Math.random()*1e9);gen()};
+$(&#x27;#set&#x27;).onclick=()=&gt;{$(&#x27;#setp&#x27;).hidden=!$(&#x27;#setp&#x27;).hidden};
+$(&#x27;#score&#x27;).onclick=e=&gt;{const m=e.target.closest(&#x27;.ms&#x27;);if(m)openPie(+m.dataset.m)};
+function zoom(){$(&#x27;#app&#x27;).style.zoom=S.zoom;$(&#x27;#pmb&#x27;).style.zoom=S.zoom;$(&#x27;#zr&#x27;).textContent=Math.round(S.zoom*100)+&#x27;%&#x27;;save()}
+$(&#x27;#zp&#x27;).onclick=()=&gt;{S.zoom=Math.min(2.2,+(S.zoom+.1).toFixed(2));zoom()};
+$(&#x27;#zm&#x27;).onclick=()=&gt;{S.zoom=Math.max(.6,+(S.zoom-.1).toFixed(2));zoom()};
+$(&#x27;#np&#x27;).onclick=()=&gt;{S.ns=Math.min(3,+(S.ns+.15).toFixed(2));save();render()};
+$(&#x27;#nm&#x27;).onclick=()=&gt;{S.ns=Math.max(.5,+(S.ns-.15).toFixed(2));save();render()};
+$(&#x27;#zr&#x27;).onclick=()=&gt;{S.zoom=1;zoom()};
+$(&#x27;#fs&#x27;).onclick=()=&gt;{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;)closePie()});
+theme();zoom();gen();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
   <div id="gfM" style="font-weight:800;font-size:18px;min-height:1.5em;margin-top:10px"></div>
   <div class="row2"><button class="pl" id="gfN">Avanti →</button><button id="gfR">Scegli un altro gioco</button></div></div>
 </section>
@@ -1044,13 +1286,13 @@ $('#qnew').onclick=newQ;lvSet(0);
   $$('#qzO .opt').forEach((b,k)=>b.onclick=()=>{if(st.done)return;$$('#qzO .opt')[q.a].classList.add('ok');if(k==q.a)win(1,'Esatto!');else{b.classList.add('no');win(0,'La risposta giusta è in verde.')}});$('#gfN').style.display='none'}};
  function nx(){stop();if(st.i>=st.N){end();return}st.done=false;M('');head();R1[st.rs[st.i]]();st.i++}
  function end(){const n=st.sc,N=st.N,stars=Math.round(n/N*5);$('#gfP').textContent='Partita finita!';A().innerHTML=`<div class="big" style="color:#ffb703;font-size:56px">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(5-stars)}</span></div><p style="font-size:20px">Hai fatto <b>${n} punti su ${N}</b>. ${n>=N*.85?'Siete campioni del ritmo!':n>=N/2?'Molto bene, continuate così!':'Ripassate le lezioni e riprovate!'}</p><div class="row2"><button class="pl" id="gfA2">Gioca ancora</button></div>`;M('');$('#gfN').style.display='none';if(n>=N/2)party();$('#gfA2').onclick=()=>start(st.ty)}
- const GAMES=[['mix','Partita mista','tutti i giochi insieme'],['fill','Riempi la battuta','metti le note giuste'],['tap','Batti il ritmo','suona sul tamburo'],['li','Ascolta e scegli','allena l\'orecchio'],['livelli','Ascolta e gioca','4 livelli: da Facile a Campione'],['componi','Componi il tuo ritmo','scrivi e ascolta'],['leggi','Leggi il ritmo','TA, TI-TI ed esercizi'],['sig','Trova il tempo','2/4, 3/4 o 4/4?'],['lung','Più lunga!','quale dura di più?'],['caccia','Caccia alla pausa','trova tutte le pause'],['memo','Memory','figura e durata'],['torta','Finisci la torta','cosa manca?'],['and','Indovina l\'andamento','lento o veloce?'],['quiz','Domande a sorpresa','teoria veloce']];
- function menu(){stop();$('#gfQC').hidden=true;$('#gfCC').hidden=true;$('#gfLC').hidden=true;$('#gfP').textContent='Scegli un gioco!';M('');$('#gfN').style.display='none';$('#gfR').style.display='none';
+ const GAMES=[['mix','Partita mista','tutti i giochi insieme'],['fill','Riempi la battuta','metti le note giuste'],['batti','Batti il Ritmo!','8 battute da battere, con la torta'],['tap','Suona il tamburo','batti a tempo sul tamburo'],['li','Ascolta e scegli','allena l\'orecchio'],['livelli','Ascolta e gioca','4 livelli: da Facile a Campione'],['componi','Componi il tuo ritmo','scrivi e ascolta'],['leggi','Leggi il ritmo','TA, TI-TI ed esercizi'],['sig','Trova il tempo','2/4, 3/4 o 4/4?'],['lung','Più lunga!','quale dura di più?'],['caccia','Caccia alla pausa','trova tutte le pause'],['memo','Memory','figura e durata'],['torta','Finisci la torta','cosa manca?'],['and','Indovina l\'andamento','lento o veloce?'],['quiz','Domande a sorpresa','teoria veloce']];
+ function menu(){stop();$('#gfBR').hidden=true;$('#gfQC').hidden=true;$('#gfCC').hidden=true;$('#gfLC').hidden=true;$('#gfP').textContent='Scegli un gioco!';M('');$('#gfN').style.display='none';$('#gfR').style.display='none';
   A().innerHTML=`<div class="cards gmenu">${GAMES.map(([k,n,d])=>`<button data-gm="${k}"${k=='mix'?' class="hlb"':''}><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
   $$('[data-gm]').forEach(b=>b.onclick=()=>start(b.dataset.gm))}
- function start(ty){$('#gfR').style.display='';if(ty=='leggi'){A().innerHTML='';M('');$('#gfP').textContent='';$('#gfN').style.display='none';$('#gfQC').hidden=true;$('#gfCC').hidden=true;$('#gfLC').hidden=false;return}
+ function start(ty){$('#gfR').style.display='';$('#gfBR').hidden=ty!='batti';if(ty=='batti'){A().innerHTML='';M('');$('#gfP').textContent='';$('#gfN').style.display='none';$('#gfQC').hidden=true;$('#gfCC').hidden=true;$('#gfLC').hidden=true;return}if(ty=='leggi'){A().innerHTML='';M('');$('#gfP').textContent='';$('#gfN').style.display='none';$('#gfQC').hidden=true;$('#gfCC').hidden=true;$('#gfLC').hidden=false;return}
  if(ty=='componi'){$('#gfLC').hidden=true;A().innerHTML='';M('');$('#gfP').textContent='';$('#gfN').style.display='none';$('#gfQC').hidden=true;$('#gfCC').hidden=false;cr();return}
- if(ty=='livelli'){$('#gfCC').hidden=true;$('#gfLC').hidden=true;A().innerHTML='';M('');$('#gfP').textContent='';$('#gfN').style.display='none';$('#gfQC').hidden=false;newQ();return}$('#gfQC').hidden=true;$('#gfCC').hidden=true;$('#gfLC').hidden=true;st.ty=ty;st.i=0;st.sc=0;const all=GAMES.slice(1).map(g=>g[0]).filter(k=>!['livelli','componi','leggi'].includes(k));st.rs=ty=='mix'?sh(all).slice(0,8):Array(5).fill(ty);st.N=st.rs.length;nx()}
+ if(ty=='livelli'){$('#gfCC').hidden=true;$('#gfLC').hidden=true;A().innerHTML='';M('');$('#gfP').textContent='';$('#gfN').style.display='none';$('#gfQC').hidden=false;newQ();return}$('#gfQC').hidden=true;$('#gfCC').hidden=true;$('#gfLC').hidden=true;st.ty=ty;st.i=0;st.sc=0;const all=GAMES.slice(1).map(g=>g[0]).filter(k=>!['livelli','componi','leggi','batti'].includes(k));st.rs=ty=='mix'?sh(all).slice(0,8):Array(5).fill(ty);st.N=st.rs.length;nx()}
  $('#gfN').onclick=nx;$('#gfR').onclick=menu;menu()}
 
 /* navigazione */
