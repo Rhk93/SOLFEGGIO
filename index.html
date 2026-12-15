@@ -159,6 +159,45 @@ nav a.gtile{grid-column:1/-1;min-height:56px;justify-content:center;font-size:19
 nav a.gtile b{background:#fff;color:var(--sup);width:32px;height:32px;font-size:18px}nav a.gtile small{font-size:13px;font-weight:700;opacity:.9}
 nav a.gtile.cur{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
+/* stile moderno */
+:root[data-stile=moderno] *{font-family:'Inter',system-ui,-apple-system,sans-serif!important;letter-spacing:-.01em}
+:root[data-stile=moderno] body{background:radial-gradient(1100px 600px at 0% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),radial-gradient(900px 600px at 100% 0%,color-mix(in srgb,var(--sup) 30%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+:root[data-stile=moderno] body::before{opacity:.05}
+:root[data-stile=moderno] h1{font-weight:800;letter-spacing:-.04em;background:linear-gradient(90deg,var(--ink),var(--sup));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-stile=moderno] h2{font-weight:800;letter-spacing:-.03em}:root[data-stile=moderno] h3{font-weight:700}
+:root[data-stile=moderno] .card{border-radius:24px;border:1px solid color-mix(in srgb,#fff 70%,transparent);background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 34px -14px color-mix(in srgb,var(--ink) 30%,transparent)}
+:root[data-stile=moderno] button,:root[data-stile=moderno] nav a,:root[data-stile=moderno] .tema,:root[data-stile=moderno] .vel{border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:transform .15s,box-shadow .15s,background .15s}
+:root[data-stile=moderno] button:hover,:root[data-stile=moderno] nav a:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--ink) 35%,transparent)}
+:root[data-stile=moderno] button.pl,:root[data-stile=moderno] nav a.cur,:root[data-stile=moderno] .nxt{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 65%,var(--sup)));color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px var(--acc)}
+:root[data-stile=moderno] button.pl.on{background:var(--ink);color:var(--card)}
+:root[data-stile=moderno] nav a b{border-radius:9px;background:color-mix(in srgb,var(--ink) 80%,transparent)}:root[data-stile=moderno] nav a.cur b{background:#fff;color:var(--acc)}
+:root[data-stile=moderno] .eq{border-radius:16px;background:linear-gradient(135deg,var(--ink),color-mix(in srgb,var(--ink) 65%,var(--sup)));box-shadow:0 10px 24px -12px var(--ink)}
+:root[data-stile=moderno] .vs div{border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--card) 70%,transparent)}
+:root[data-stile=moderno] .opt,:root[data-stile=moderno] .cards button,:root[data-stile=moderno] .tmi{border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important;border-radius:16px}
+:root[data-stile=moderno] .exc{border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--sup) 16%,var(--card)),color-mix(in srgb,var(--card) 90%,transparent));box-shadow:inset 5px 0 0 var(--sup),0 14px 34px -14px color-mix(in srgb,var(--ink) 30%,transparent)}
+:root[data-stile=moderno] .exc::before{border-radius:8px;letter-spacing:.1em;box-shadow:0 6px 14px -6px var(--sup)}
+:root[data-stile=moderno] .exc[data-lab=ESERCITAZIONE]{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 12%,var(--card)),color-mix(in srgb,var(--card) 90%,transparent));box-shadow:inset 5px 0 0 var(--acc),0 14px 34px -14px color-mix(in srgb,var(--ink) 30%,transparent)}
+:root[data-stile=moderno] .exc[data-lab=ESERCITAZIONE]::before{background:var(--acc);box-shadow:0 6px 14px -6px var(--acc)}
+:root[data-stile=moderno] .obj{border-left:0;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 18%,var(--card)),color-mix(in srgb,var(--card) 85%,transparent))}
+:root[data-stile=moderno] .ric{background:linear-gradient(90deg,color-mix(in srgb,#ffb703 26%,var(--card)),color-mix(in srgb,var(--card) 85%,transparent))}
+:root[data-stile=moderno] .dots i{border-width:2px}:root[data-stile=moderno] .pad{border-width:4px!important}
+
+.lhd{display:flex;align-items:center;gap:10px;margin-bottom:6px}.lnum{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}.lbar{flex:1;max-width:240px;height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.lbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--sup))}
+:root[data-stile=moderno] .lay{position:sticky;top:0;z-index:30;max-width:none;padding:8px 0;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+:root[data-stile=moderno] nav{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin:0 auto!important;padding:2px max(4vw,14px) 4px;gap:6px!important}:root[data-stile=moderno] nav::-webkit-scrollbar{display:none}
+:root[data-stile=moderno] nav a{flex:none;white-space:nowrap;border-radius:999px;min-height:38px;padding:3px 14px 3px 4px;font-size:14.5px}
+:root[data-stile=moderno] nav a b{border-radius:50%;width:28px;height:28px}
+:root[data-stile=moderno] nav .sep{flex:none;width:2px;height:24px;align-self:center;border-radius:2px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+:root[data-stile=moderno] nav a.gtile{grid-column:auto;min-height:38px!important;font-size:14.5px!important;padding:3px 14px 3px 4px}:root[data-stile=moderno] nav a.gtile small{display:none}:root[data-stile=moderno] nav a.gtile b{width:28px;height:28px;font-size:15px}
+:root[data-stile=moderno] main{padding-top:16px!important}
+:root[data-stile=moderno] main h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em}
+:root[data-stile=moderno] main .card{padding:clamp(16px,2.4vw,26px);margin-bottom:16px}
+:root[data-stile=moderno] .obj{font-size:19px;padding:clamp(18px,2.6vw,28px)!important}:root[data-stile=moderno] .obj .olab{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+:root[data-stile=moderno] .xo{counter-reset:o}:root[data-stile=moderno] .xo .opt{counter-increment:o;position:relative;padding:10px 12px 10px 52px!important;text-align:left;min-height:54px;font-size:16px}
+:root[data-stile=moderno] .xo .opt::before{content:counter(o,upper-alpha);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+:root[data-stile=moderno] .xo .opt.ok::before{background:var(--sup);color:#fff}:root[data-stile=moderno] .xo .opt.no::before{background:var(--acc);color:#fff}
+:root[data-stile=moderno] #nx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-radius:24px;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(14px);box-shadow:0 14px 34px -14px color-mix(in srgb,var(--ink) 30%,transparent)}:root[data-stile=moderno] #nx:empty{display:none}:root[data-stile=moderno] #nx p{margin:0!important;font-size:16px}
+
 /* stili */
 :root[data-stile=quaderno] *{font-family:'Patrick Hand','Comic Neue',cursive!important}
 :root[data-stile=quaderno] body{background-image:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--ink) 13%,transparent) 31px 32px)}
@@ -203,6 +242,7 @@ nav a.gtile.cur,:root[data-stile] nav a.gtile.cur{background:color-mix(in srgb,v
 .zoomc{gap:4px!important;padding:1px 4px!important}.zoomc button{min-height:28px!important;padding:0 9px!important;font-size:14px!important;border-width:1.5px!important;border-radius:8px!important}.zoomc output{font-size:13px;min-width:4ch;text-align:center}
 #battito .heart{width:min(140px,38vw)}#battito .big{font-size:clamp(28px,4vw,38px)}#battito .big small{font-size:15px!important}#battito .tn{font-size:15px}
 #battito .row2 button{min-height:32px;font-size:14px;padding:2px 12px}#battito .dots i{width:16px;height:16px}#battito .dots i:first-child{width:22px;height:22px}
+.obj{border-left:7px solid var(--acc);font-size:17px}.obj b,.obj .olab{color:var(--acc)}.olab{font-weight:800}.pg{scroll-margin-top:64px}.ric{background:color-mix(in srgb,#ffb703 20%,var(--card));font-size:17px}.ric b{display:block;margin-bottom:2px}
 .ivs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.ivs .card{margin:0}.ivf{font-weight:800;font-size:15px;color:var(--mut)}.ivl{display:flex;flex-direction:column;gap:4px 12px;font-size:14px;font-weight:700;margin:4px 0}.ivl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;font-size:14px}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto}.lab{grid-row:auto;grid-column:1/3}.row .rh,.row .dots{grid-column:1/3}.row .pl{grid-row:auto;grid-column:1/3;justify-self:start}}
@@ -212,7 +252,7 @@ footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;fo
 <body>
 <header>
  <div class="top">
-  <div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h1>SOLFEGGIO</h1><label class="tema" title="Tema"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2 0-1.3-1.2-1.6-1.2-2.7 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="11" r="1.5" fill="#ff4f6d"/><circle cx="10" cy="7" r="1.5" fill="#1fae9e"/><circle cx="14.5" cy="7" r="1.5" fill="#ffb703"/><circle cx="17" cy="10.5" r="1.5" fill="#7b61ff"/></svg><select id="tema"><option value="bosco">Bosco</option><option value="mare">Mare</option><option value="carta">Carta</option><option value="apple">Apple</option><option value="salvia">Salvia</option><option value="sabbia">Sabbia</option><option value="glicine">Glicine</option><option value="cielo">Cielo</option><option value="pesca">Pesca</option></select></label><label class="tema" title="Stile"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 3l7 7-8 8-4-1-3 3-2-2 3-3-1-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 9l4 4" stroke="currentColor" stroke-width="2"/></svg><select id="stile"><option value="">Classico</option><option value="quaderno">Quaderno</option><option value="fumetto">Fumetto</option><option value="minimal">Minimal</option><option value="elegante">Elegante</option><option value="giocoso">Giocoso</option><option value="apple">Apple</option></select></label></div><p class="sub">Ritmo, figure e solfeggio per la classe quinta</p></div>
+  <div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h1>SOLFEGGIO</h1><label class="tema" title="Tema"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2 0-1.3-1.2-1.6-1.2-2.7 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="11" r="1.5" fill="#ff4f6d"/><circle cx="10" cy="7" r="1.5" fill="#1fae9e"/><circle cx="14.5" cy="7" r="1.5" fill="#ffb703"/><circle cx="17" cy="10.5" r="1.5" fill="#7b61ff"/></svg><select id="tema"><option value="bosco">Bosco</option><option value="mare">Mare</option><option value="carta">Carta</option><option value="apple">Apple</option><option value="salvia">Salvia</option><option value="sabbia">Sabbia</option><option value="glicine">Glicine</option><option value="cielo">Cielo</option><option value="pesca">Pesca</option></select></label><label class="tema" title="Stile"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 3l7 7-8 8-4-1-3 3-2-2 3-3-1-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 9l4 4" stroke="currentColor" stroke-width="2"/></svg><select id="stile"><option value="moderno">Moderno</option><option value="">Classico</option><option value="quaderno">Quaderno</option><option value="fumetto">Fumetto</option><option value="minimal">Minimal</option><option value="elegante">Elegante</option><option value="giocoso">Giocoso</option><option value="apple">Apple</option></select></label></div><p class="sub">Ritmo, figure e solfeggio per la classe quinta</p></div>
   <div class="ctl"><label class="vel" title="Suono" aria-label="Suono"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg><select id="inst"><option value="soft">Soft</option><option value="chitarra">Chitarra</option><option value="piano">Pianoforte</option></select></label>
   <label class="vel" title="Velocità" aria-label="Velocità"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 2h8l4 20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 17l5-11" stroke="#e76f51" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="2" fill="currentColor"/></svg><input type="range" id="bpm" min="40" max="200" value="90"><output id="bpmo">90</output></label><div class="vel zoomc" title="Grandezza"><button id="zm" aria-label="Rimpicciolisci">A−</button><output id="zv">100%</output><button id="zp" aria-label="Ingrandisci">A+</button></div></div>
  </div>
@@ -245,16 +285,6 @@ footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;fo
  <div class="acs" id="acs"></div>
 </section>
 
-<section class="pg" id="tempo">
- <div class="card"><h2>Il tempo</h2>
-  <p>La frazione che troviamo all'inizio del brano si chiama <b>tempo</b>. Il <b>numero sopra</b> dice quanti battiti ci sono in ogni battuta; il <b>numero sotto</b> dice quale figura vale un battito (4 = la semiminima).</p>
-  <div class="vs"><div><b>Il tempo</b>è la <b style="display:inline;font-size:inherit">cornice</b>: dice come si raggruppano i battiti. È la torta già tagliata in fette.</div>
-  <div><b>Il ritmo</b>è <b style="display:inline;font-size:inherit">quello che ci mettiamo dentro</b>: suoni lunghi e corti e pause che riempiono le fette.</div></div>
-  <div class="eq">Il tempo è la torta tagliata in fette, il ritmo è come la riempiamo.</div>
-  <p style="margin-top:10px">Attenzione: per la velocità diciamo <b>andamento</b> (Andante, Allegro…), mentre <b>tempo</b> è la frazione.</p></div>
- <div class="card"><h3>I tempi più usati</h3><div class="cards" id="tmc"></div></div>
- <div class="card exc" data-lab="ESEMPI"><h3>Stesso tempo, ritmi diversi</h3><p>Il tempo è sempre 4/4 (4 fette), ma possiamo riempire la torta in tanti modi diversi.</p><div id="tmx"></div></div>
-</section>
 
 <section class="pg" id="ritmo">
  <div class="card"><h2>Il ritmo</h2>
@@ -326,12 +356,18 @@ footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;fo
 <section class="pg" id="battuta">
  <div class="card"><h2>La battuta e il tempo</h2>
   <p>I battiti si raggruppano in <b>battute</b>, separate dalla <b>stanghetta</b>. Il primo battito di ogni battuta è <b>forte</b> (accento), gli altri sono <b>deboli</b>.</p>
-  <p>La frazione all'inizio si chiama <b>tempo</b>: il numero sopra dice quanti battiti ci sono in ogni battuta, il 4 sotto dice che ogni battito vale una semiminima.</p>
   <div class="row2"><button data-m="2">2/4 marcia</button><button data-m="3">3/4 valzer</button><button data-m="4">4/4 il più usato</button></div>
   <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
    <div><div class="rh" id="brh"></div><div class="dots" id="bdots"></div><button class="pl" id="bpl" data-t="▶ Ascolta">▶ Ascolta</button></div>
    <div style="text-align:center"><div class="big" id="bnum">1</div><div class="tn" id="bfd">forte</div><p style="margin:auto">Conta ad alta voce e batti forte le mani sul primo battito!</p></div>
   </div></div>
+ <div class="card"><h2>Il tempo: la frazione</h2>
+  <p>La frazione che troviamo all'inizio del brano si chiama <b>tempo</b>. Il <b>numero sopra</b> dice quanti battiti ci sono in ogni battuta; il <b>numero sotto</b> dice quale figura vale un battito (4 = la semiminima).</p>
+  <div class="vs"><div><b>Il tempo</b>è la <b style="display:inline;font-size:inherit">cornice</b>: dice come si raggruppano i battiti. È la torta già tagliata in fette.</div>
+  <div><b>Il ritmo</b>è <b style="display:inline;font-size:inherit">quello che ci mettiamo dentro</b>: suoni lunghi e corti e pause che riempiono le fette.</div></div>
+  <div class="eq">Il tempo è la torta tagliata in fette, il ritmo è come la riempiamo.</div>
+  <p style="margin-top:10px">Attenzione: per la velocità diciamo <b>andamento</b> (Andante, Allegro…), mentre <b>tempo</b> è la frazione.</p></div>
+ <div class="card"><h3>I tempi più usati</h3><div class="cards" id="tmc"></div></div>
  <div class="card"><h2>La battuta è una torta</h2>
   <p>La torta intera vale sempre <b>4 battiti</b> e ogni <b>fetta</b> è <b>un battito</b>. La battuta prende tante fette quanti sono i battiti: in 2/4 <b>metà torta</b> (2 semiminime), in 3/4 <b>3 fette su 4</b>, in 4/4 <b>la torta intera</b>. La parte trasparente è fuori dalla battuta. Quando le fette della battuta sono piene, la battuta è completa!</p>
   <p>Nei tempi in ottavi (6/8, 9/8, 12/8) ogni fetta è un battito diviso in <b>3 crome</b>. Così 6/8 occupa metà torta, 9/8 3 fette su 4 (come il 3/4) e 12/8 la torta intera: alla stessa velocità del battito durano come 2/4, 3/4 e 4/4, cambiano solo le crome, 3 per battito invece di 2.</p>
@@ -340,6 +376,7 @@ footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;fo
   <h3 style="margin-top:10px">Note e pause da mettere nella torta</h3><div class="cards" id="ppal"></div>
   <div class="rh" id="prh" style="margin-top:10px"></div>
   <div class="row2"><button class="pl" id="ppl" data-t="▶ Ascolta">▶ Ascolta</button><button id="pdot">• Aggiungi il punto</button><button id="pdel">Togli l'ultima</button><button id="pclr">Svuota la torta</button></div></div>
+ <div class="card exc" data-lab="ESEMPI"><h3>Stesso tempo, ritmi diversi</h3><p>Il tempo è sempre 4/4 (4 fette), ma possiamo riempire la torta in tanti modi diversi.</p><div id="tmx"></div></div>
 </section>
 
 <section class="pg" id="tempi">
@@ -357,7 +394,7 @@ footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;fo
 
 <section class="pg" id="mano">
  <div class="card"><h2>Solfeggiare con la mano</h2>
-  <p>Quando solfeggiamo, la mano batte il tempo: ogni battito ha un movimento. I movimenti hanno sempre lo stesso ordine: <b>1 giù</b>, <b>2 sinistra</b>, <b>3 destra</b>, <b>4 su</b>. Dopo ogni movimento la mano torna al <b>punto iniziale</b>. Negli ottavi (6/8, 9/8, 12/8) ogni movimento vale 3 ottavi: al 1° la mano <b>tocca</b>, al 2° è <b>al centro</b>, al 3° <b>torna al punto iniziale</b>. Muovi la mano insieme a quella disegnata.</p>
+  <p>Quando solfeggiamo, la mano batte il tempo: ogni battito ha un movimento. I movimenti hanno sempre lo stesso ordine: <b>1 giù</b>, <b>2 sinistra</b>, <b>3 destra</b>, <b>4 su</b>. Dopo ogni movimento la mano torna al <b>punto iniziale</b>. Negli ottavi (6/8, 9/8, 12/8, che vedrai nella prossima lezione) ogni movimento vale 3 ottavi: al 1° la mano <b>tocca</b>, al 2° è <b>al centro</b>, al 3° <b>torna al punto iniziale</b>. Muovi la mano insieme a quella disegnata.</p>
   <div class="row2"><button data-mm="2">2/4</button><button data-mm="3">3/4</button><button data-mm="4">4/4</button><button data-mm="6">6/8</button><button data-mm="9">9/8</button><button data-mm="12">12/8</button></div>
   <div class="grid"><svg id="hsvg" viewBox="0 0 320 300"></svg>
    <div style="text-align:center"><div class="big" id="hnum">1</div><div class="tn" id="hwd">giù</div><div id="hmv" style="font-weight:700;color:var(--mut)"></div>
@@ -521,7 +558,7 @@ body[data-t=natale] footer,body[data-t=spazio] footer{color:#fff}
   &lt;div id=&quot;score&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;hint&quot;&gt;👆 Tocca una battuta per vedere la sua torta 🥧&lt;/div&gt;
 &lt;/div&gt;
-&lt;footer&gt;Copyright © Ignazio Paolicelli&lt;/footer&gt;
+
 &lt;/div&gt;
 
 &lt;div class=&quot;modal&quot; id=&quot;pm&quot; hidden&gt;&lt;div class=&quot;mbox&quot; id=&quot;pmb&quot;&gt;&lt;/div&gt;&lt;/div&gt;
@@ -651,21 +688,21 @@ theme();zoom();gen();
 </section>
 <div id="nx"></div>
 </main>
-<footer>Copyright © Ignazio Paolicelli</footer>
+
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const PAGES=[['battito','Il Battito'],['andamenti','Andamenti (velocità)'],['figure','Figure e pause'],['ritmo','Il Ritmo'],['battuta','La battuta'],['tempo','Il tempo'],['tempi','Tempi semplici e composti'],['punto','Punto di valore'],['legatura','Legatura di valore'],['terzine','Le terzine'],['triadi','Le triadi'],['intervalli','Intervalli nelle triadi'],['mano','Movimento della mano'],['filastrocca','Filastrocca'],['finale','Giochi ed esercitazioni']];
+const PAGES=[['battito','Il Battito'],['andamenti','Andamenti (velocità)'],['figure','Figure e pause'],['ritmo','Il Ritmo'],['battuta','La battuta e il tempo'],['mano','Movimento della mano'],['tempi','Tempi semplici e composti'],['punto','Punto di valore'],['legatura','Legatura di valore'],['terzine','Le terzine'],['filastrocca','Filastrocca'],['triadi','Le triadi'],['intervalli','Intervalli nelle triadi'],['finale','Giochi ed esercitazioni']];
 const T={w:{l:4,k:'w',s:'TA-A-A-A',n:'Semibreve'},h:{l:2,k:'h',s:'TA-A',n:'Minima'},q:{l:1,k:'q',s:'TA',n:'Semiminima'},e:{l:1,k:'ee',s:'TI-TI',sub:1,n:'Due crome'},c:{l:.5,k:'c',s:'TI'},rw:{l:4,k:'rw',s:'SST',rest:1},rh:{l:2,k:'rh',s:'SST',rest:1},r:{l:1,k:'rq',s:'SST',rest:1,n:'Pausa'},rc:{l:.5,k:'rc',s:'sst',rest:1},hd:{l:3,k:'hd',s:'TA-A-A',n:'Minima puntata'},qd:{l:1.5,k:'qd',s:'TA-I',n:'Semiminima puntata'},e3:{l:1,k:'e3',s:'TI-TI-TI',sub:3},t3:{l:1,k:'t3',s:'TER-ZI-NA',sub:3}};
 const D=t=>T[t.replace('~','')];
 let bpm=90,inst='soft';
 const setT=v=>{if(v)document.documentElement.dataset.tema=v;else delete document.documentElement.dataset.tema;$('#tema').value=v;try{localStorage.setItem('solfTema',v)}catch(e){}};
 $('#tema').onchange=e=>setT(e.target.value);
 try{let v=localStorage.getItem('solfTema');if(!['bosco','mare','carta','apple','salvia','sabbia','glicine','cielo','pesca'].includes(v))v='bosco';setT(v)}catch(e){setT('bosco')}
-const setS=v=>{if(v)document.documentElement.dataset.stile=v;else delete document.documentElement.dataset.stile;$('#stile').value=v;try{localStorage.setItem('solfStile2',v)}catch(e){}};
+const setS=v=>{if(v)document.documentElement.dataset.stile=v;else delete document.documentElement.dataset.stile;$('#stile').value=v;try{localStorage.setItem('solfStile3',v)}catch(e){}};
 $('#stile').onchange=e=>setS(e.target.value);
-try{let v=localStorage.getItem('solfStile2');if(v===null)v='apple';setS(['quaderno','fumetto','minimal','elegante','giocoso','apple'].includes(v)?v:'')}catch(e){setS('apple')}
+try{let v=localStorage.getItem('solfStile3');if(v===null)v='moderno';setS(['moderno','quaderno','fumetto','minimal','elegante','giocoso','apple'].includes(v)?v:'')}catch(e){setS('moderno')}
 let ZM=1;const setZ=z=>{ZM=Math.round(Math.min(1.6,Math.max(.6,z))*10)/10;document.body.style.zoom=ZM;$('#zv').textContent=Math.round(ZM*100)+'%';try{localStorage.setItem('solfZoom',ZM)}catch(e){};$$('.rh').forEach(ties)};
 $('#zm').onclick=()=>setZ(ZM-.1);$('#zp').onclick=()=>setZ(ZM+.1);
 try{setZ(+localStorage.getItem('solfZoom')||1)}catch(e){}
@@ -942,7 +979,7 @@ trDraw();
   P.forEach((p,i)=>{tone(g,t0+i*st,arp?1.6-i*.3:1.6,frq(base+p[2]));tm.push(setTimeout(()=>ivDraw(c,arp?i:3),(i*st+.05)*1000))});
   if(arp){P.forEach(p=>tone(g,t0+3*st,1.4,frq(base+p[2])));tm.push(setTimeout(()=>ivDraw(c,3),(3*st+.05)*1000))}
   tm.push(setTimeout(()=>ivDraw(),(3*st+1.7)*1000))}
- ivDraw()}
+ window.IVX={IV,nm};ivDraw()}
 
 /* torta */
 const PCOL=['#ff4f6d','#1fae9e','#ffb703','#7b61ff','#fb8500','#3a86ff','#8ac926','#f15bb5'];
@@ -1293,13 +1330,128 @@ $('#qnew').onclick=newQ;lvSet(0);
  function start(ty){$('#gfR').style.display='';$('#gfBR').hidden=ty!='batti';if(ty=='batti'){A().innerHTML='';M('');$('#gfP').textContent='';$('#gfN').style.display='none';$('#gfQC').hidden=true;$('#gfCC').hidden=true;$('#gfLC').hidden=true;return}if(ty=='leggi'){A().innerHTML='';M('');$('#gfP').textContent='';$('#gfN').style.display='none';$('#gfQC').hidden=true;$('#gfCC').hidden=true;$('#gfLC').hidden=false;return}
  if(ty=='componi'){$('#gfLC').hidden=true;A().innerHTML='';M('');$('#gfP').textContent='';$('#gfN').style.display='none';$('#gfQC').hidden=true;$('#gfCC').hidden=false;cr();return}
  if(ty=='livelli'){$('#gfCC').hidden=true;$('#gfLC').hidden=true;A().innerHTML='';M('');$('#gfP').textContent='';$('#gfN').style.display='none';$('#gfQC').hidden=false;newQ();return}$('#gfQC').hidden=true;$('#gfCC').hidden=true;$('#gfLC').hidden=true;st.ty=ty;st.i=0;st.sc=0;const all=GAMES.slice(1).map(g=>g[0]).filter(k=>!['livelli','componi','leggi','batti'].includes(k));st.rs=ty=='mix'?sh(all).slice(0,8):Array(5).fill(ty);st.N=st.rs.length;nx()}
- $('#gfN').onclick=nx;$('#gfR').onclick=menu;menu()}
+ window.gfStart=start;$('#gfN').onclick=nx;$('#gfR').onclick=menu;menu()}
+
+/* lezioni: obiettivo, esercitazione, ricorda */
+const shf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),pkf=a=>a[Math.random()*a.length|0];
+const LBL={.5:'½ battito',1:'1 battito',1.5:'1 battito e ½',2:'2 battiti',3:'3 battiti',4:'4 battiti',5:'5 battiti',6:'6 battiti',8:'8 battiti'};
+const mc=(q,ok,no,x={})=>{const o=shf([ok,...no]);return Object.assign({q,o,a:o.indexOf(ok)},x)};
+const sv=k=>`<span style="display:inline-block;vertical-align:middle;color:var(--ink)">${N(D(k).k,1)}</span>`;
+const bev=(S,l=.4)=>S.map(s=>({s,l,i:-1}));
+const RP=['q','e','r','h','q','e'];
+function three(mk){const c=mk(),o=[c];let g=0;while(o.length<3&&g++<200){const x=mk();if(!o.some(y=>y.join()==x.join()))o.push(x)}return o}
+function ascR(m,P,txt){const o=three(()=>{let x;do x=bar(m,P);while(x.every(t=>D(t).rest));return x}),c=o[0];
+ return mc(txt||'Ascolta e scegli il ritmo che senti.',{t:c,m},o.slice(1).map(t=>({t,m})),{au:b=>playT(b,null,c,{m})})}
+const LZ={
+battito:{ob:'che ogni musica ha un battito regolare: la <b>pulsazione</b>.',ric:'La pulsazione è il battito regolare della musica: non cambia mai, come il cuore.',nx:'Ora sai sentire il battito: scopriamo quanto può essere veloce!',
+ ex:()=>{const r=Math.random()<.5,A1='Sì, è regolare come il cuore',A2='No, è irregolare',n=pkf([3,4,5,6]),ev=r?bev([0,1,2,3,4,5]):bev([0,.7,2,2.4,3.8,5]);
+  return[{tap:1,q:'Premi «Inizia»: dopo il conto 1-2-3-4 tocca il tamburo a ogni battito (8 battiti).'},
+  mc('Ascolta: il battito è regolare?',r?A1:A2,[r?A2:A1],{au:b=>toggle(b,()=>play({ev,beats:6,clicks:false}))}),
+  mc('Ascolta: quanti battiti senti?',String(n),shf([3,4,5,6,7].filter(x=>x!=n)).slice(0,2).map(String),{au:b=>toggle(b,()=>play({ev:bev([...Array(n).keys()]),beats:n,clicks:false,bpm:80}))}),
+  mc('La pulsazione è…','il battito regolare che non cambia',['una nota lunga','una pausa']),
+  mc('Se la musica diventa più veloce, la pulsazione…','resta regolare, ma più veloce',['diventa irregolare','sparisce'])]}},
+andamenti:{ob:'a riconoscere la <b>velocità</b> del battito: l’andamento.',ric:'L’andamento è la velocità della pulsazione: Largo è lento, Andante come chi cammina, Presto velocissimo.',nx:'Sai quanto è veloce il battito: ora scopriamo quanti battiti dura ogni nota.',
+ ex:()=>{const C=[['Largo',50],['Andante',90],['Presto',180]],c=pkf(C),L=AND.filter(x=>x[1]);let a,b;do{a=pkf(L);b=pkf(L)}while(Math.abs(a[1]-b[1])<40);const f=a[1]>b[1]?a:b,s=a[1]>b[1]?b:a;
+  return[mc('Ascolta il battito: che andamento è?',c[0],C.filter(x=>x!=c).map(x=>x[0]),{au:bt=>toggle(bt,()=>play({ev:bev([0,1,2,3,4,5,6,7]),beats:8,bpm:c[1],clicks:false}))}),
+  mc('Quale andamento è più veloce?',f[0],[s[0]]),
+  mc('Andante significa…','come chi cammina',['velocissimo','molto lento e solenne']),
+  mc('Adagio significa…','lento, con calma',['veloce e allegro','il più veloce possibile']),
+  mc('Accelerando significa che la velocità…','aumenta a poco a poco',['diminuisce a poco a poco','resta uguale'])]}},
+figure:{ob:'quanti battiti <b>dura</b> ogni figura e la sua <b>pausa</b>.',ric:'Semibreve 4 battiti, minima 2, semiminima 1, croma ½. Ogni pausa dura come la sua figura.',nx:'Conosci le durate: mettiamole sopra il battito per creare il ritmo!',
+ ex:()=>{const K=shf(['w','h','q','c','rw','rh','r','rc']).slice(0,2),V=[4,2,1,.5];
+  return[...K.map(k=>{const l=D(k).l;return mc(`${sv(k)} Quanto dura questa ${D(k).rest?'pausa':'figura'}?`,LBL[l],shf(V.filter(x=>x!=l)).slice(0,2).map(x=>LBL[x]))}),
+  mc(`Quale pausa dura come la minima ${sv('h')}?`,sv('rh'),[sv('rw'),sv('r')]),
+  mc('Quante semiminime ci stanno in una semibreve?','4',['2','8']),
+  mc('Quante crome fanno una semiminima?','2',['4','3'])]}},
+ritmo:{ob:'la differenza tra <b>pulsazione</b> e <b>ritmo</b>.',ric:'La pulsazione resta sempre uguale; il ritmo è il disegno di suoni lunghi, corti e pause che mettiamo sopra.',nx:'Il ritmo scorre sui battiti: ora li raggruppiamo in battute.',
+ ex:()=>{let x;do x=bar(4,RP);while(x.every(t=>D(t).rest));const n=x.reduce((a,t)=>a+(D(t).rest?0:D(t).sub||1),0);
+  return[ascR(4,RP),ascR(4,['q','e','r','h','w']),
+  mc('Quanti suoni (non pause) ci sono in questo ritmo?',String(n),[String(n+1),String(Math.max(0,n-1)==n?n+2:n-1)],{qr:{t:x,m:4,sig:4}}),
+  mc('Il ritmo è…','il disegno di suoni lunghi, corti e pause sopra il battito',['la velocità della musica','il battito che non cambia mai']),
+  mc('Negli esempi di ritmo, cosa resta sempre uguale?','la pulsazione',['il ritmo','le pause'])]}},
+battuta:{ob:'a raggruppare i battiti in <b>battute</b> e a leggere il <b>tempo</b> (la frazione).',ric:'Il numero sopra dice quanti battiti ha ogni battuta; il primo battito è forte.',nx:'Sai contare la battuta: ora impariamo a batterla con la mano!',
+ ex:()=>{const tv=()=>{const m=pkf([2,3,4]),P=['q','e','h','r'];let x;do x=bar(m,P).concat(bar(m,P),bar(m,P));while(x.every(t=>D(t).rest));return mc('Guarda le battute: che tempo è?',m+'/4',[2,3,4].filter(k=>k!=m).map(k=>k+'/4'),{qr:{t:x,m,sig:0}})};
+  const m=pkf([2,3,4]),P=['q','e','h','r'],T=pkf([['2/4','metà torta'],['3/4','3 fette su 4'],['4/4','la torta intera']]);
+  return[tv(),
+  mc(`Quale gruppo riempie esattamente una battuta di ${m}/4?`,{t:bar(m,P),m:0},[{t:bar(m+1,P),m:0},{t:bar(m-1,P),m:0}]),
+  mc('Nel tempo 3/4, il numero sopra (3) dice…','quanti battiti ci sono in ogni battuta',['quante battute ci sono','quanto è veloce la musica']),
+  mc('Il primo battito di ogni battuta è…','forte (accento)',['debole','sempre una pausa']),
+  mc(`Nella torta da 4 battiti, una battuta di ${T[0]} occupa…`,T[1],['metà torta','3 fette su 4','la torta intera'].filter(x=>x!=T[1]))]}},
+mano:{ob:'a <b>battere il tempo con la mano</b> mentre solfeggiamo.',ric:'1 giù, 2 sinistra, 3 destra, 4 su; dopo ogni movimento la mano torna al punto iniziale.',nx:'Con la mano contiamo i battiti: scopriamo in quante parti si può dividere ogni battito.',
+ ex:()=>{const W=['giù','sinistra','destra','su'],K=shf([1,2,3,4]).slice(0,2),n=pkf([2,3,4]);
+  return[...K.map(k=>mc(`In 4/4, al battito ${k} la mano va…`,W[k-1],shf(W.filter((w,j)=>j!=k-1)).slice(0,2))),
+  mc('Dopo ogni movimento la mano…','torna al punto iniziale',['resta ferma lì','va sempre in alto']),
+  mc(`In ${n}/4 quanti movimenti fa la mano in ogni battuta?`,String(n),[2,3,4,6].filter(x=>x!=n).slice(0,2).map(String)),
+  mc('In 6/8 quanti movimenti fa la mano?','2 (ognuno vale 3 ottavi)',['6','3'])]}},
+tempi:{ob:'la differenza tra <b>tempi semplici</b> (battito diviso in 2) e <b>composti</b> (diviso in 3).',ric:'Semplice: 1 battito = 2 crome. Composto: 1 battito = 3 crome. Nei composti: numero sopra : 3 = battiti.',nx:'Sai dividere i battiti: ora impariamo ad allungare una nota con il punto.',
+ ex:()=>{const S=shf(['2/4','3/4','4/4','6/8','9/8','12/8']).slice(0,2),t=pkf(['6/8','9/8','12/8']),n=parseInt(t)/3,c=Math.random()<.5,tk=Array(4).fill(c?'e3':'e'),C1='in 3 (tempo composto)',C2='in 2 (tempo semplice)';
+  return[...S.map(x=>mc(`Il tempo ${x} è…`,x.endsWith('8')?'composto':'semplice',[x.endsWith('8')?'semplice':'composto'])),
+  mc(`Quanti battiti ha una battuta di ${t}?`,String(n),[String(parseInt(t)),String(n+1)]),
+  mc('Ascolta: ogni battito è diviso in 2 o in 3?',c?C1:C2,[c?C2:C1],{au:b=>playT(b,null,tk,{m:4})}),
+  mc('Nei tempi composti ogni battito si divide in…','3 crome',['2 crome','4 crome'])]}},
+punto:{ob:'come il <b>punto</b> allunga una nota.',ric:'Il punto aggiunge metà del valore: minima puntata = 3 battiti, semiminima puntata = 1 battito e ½.',nx:'Il punto allunga una nota; c’è un altro modo per allungarla: la legatura!',
+ ex:()=>{const RM={.5:'c',1:'q',1.5:'qd',2:'h',3:'hd'},rm=pkf([.5,1,1.5,2,3]),FN={c:'croma',q:'semiminima',qd:'semiminima puntata',h:'minima',hd:'minima puntata'};
+  return[mc(`${sv('hd')} Quanto dura la minima puntata?`,'3 battiti',['2 battiti','4 battiti']),
+  mc(`${sv('qd')} Quanto dura la semiminima puntata?`,'1 battito e ½',['1 battito','2 battiti']),
+  mc(`<div>La battuta in 4/4 è piena per ${LBL[4-rm]}. Quale figura la completa?</div>${mini(4-rm,4,'#ffb703').replace('width="48" height="48"','width="110" height="110"')}`,sv(RM[rm])+' '+FN[RM[rm]],shf(Object.keys(RM).map(Number).filter(x=>x!=rm)).slice(0,2).map(x=>sv(RM[x])+' '+FN[RM[x]])),
+  mc('Il punto di valore…','aggiunge metà del valore della nota',['raddoppia la nota','toglie metà del valore']),
+  mc('Semiminima puntata + croma = ?','2 battiti',['1 battito e ½','3 battiti'])]}},
+legatura:{ob:'a <b>sommare</b> due note con la legatura di valore.',ric:'La legatura unisce due note uguali: la seconda non si suona di nuovo, si somma alla prima.',nx:'Abbiamo allungato le note; ora proviamo a dividere un battito in 3: le terzine!',
+ ex:()=>{const sq=()=>{const a=pkf(['w','h','q']),b=pkf(['h','q']),s=D(a).l+D(b).l;return mc(`${sv(a)} legata a ${sv(b)}: quanto dura in tutto?`,LBL[s],shf([1,2,3,4,5,6,8].filter(x=>x!=s)).slice(0,2).map(x=>LBL[x]))};
+  const c=Math.random()<.5,tk=c?['h~','h']:['h','h'],C1='Sì: un solo suono lungo',C2='No: due suoni separati';
+  return[sq(),sq(),
+  mc('Ascolta: le due minime sono legate?',c?C1:C2,[c?C2:C1],{au:b=>playT(b,null,tk,{m:4})}),
+  mc('La legatura di valore unisce…','due note uguali e somma i loro valori',['due note diverse','una nota e una pausa']),
+  mc('La seconda nota legata…','non si suona di nuovo, si somma',['si suona più forte','si suona due volte'])]}},
+terzine:{ob:'a mettere <b>3 crome nello spazio di un battito</b>: la terzina.',ric:'Terzina = 3 crome dentro 1 battito; si legge TER-ZI-NA.',nx:'Conosci tutte le figure: mettiamole insieme nelle filastrocche!',
+ ex:()=>{const cq=()=>{const c=Math.random()<.5,tk=Array(4).fill(c?'t3':'e'),C1='Terzine (3 per battito)',C2='Crome (2 per battito)';return mc('Ascolta: crome o terzine?',c?C1:C2,[c?C2:C1],{au:b=>playT(b,null,tk,{m:4})})};
+  return[cq(),cq(),mc('Una terzina sta in…','1 battito',['2 battiti','½ battito']),mc('Quante note ha una terzina?','3',['2','4']),mc('Come leggiamo la terzina?','TER-ZI-NA',['TI-TI','TA-A'])]}},
+filastrocca:{ob:'a leggere il ritmo con le parole, <b>ripassando</b> tutto quello che abbiamo imparato.',ric:'Ogni sillaba è una nota; sulle pause stiamo zitti, ma continuiamo a contare.',nx:'Hai imparato il ritmo! Ora passiamo all’armonia: le note suonate insieme.',btn:1,
+ ex:()=>{const fq=()=>{let F,v;do{F=pkf(FILS);v=[];shf(F.v).forEach(x=>{if(v.length<3&&!v.some(y=>y[1].join()==x[1].join()))v.push(x)})}while(v.length<3);const m=F.m||4;return mc(`«${F.t}»: ascolta e scegli il ritmo giusto.`,{t:v[0][1],m},v.slice(1).map(x=>({t:x[1],m})),{au:b=>playT(b,null,v[0][1],{m})})};
+  return[fq(),fq(),mc('Leggendo la filastrocca, ogni sillaba è…','una nota',['una battuta','una pausa']),mc('Sulle pause della filastrocca…','stiamo zitti ma continuiamo a contare',['cantiamo più forte','ricominciamo da capo'])]}},
+triadi:{ob:'cos’è una <b>triade</b> e la differenza tra <b>maggiore</b> e <b>minore</b>.',ric:'Triade = 1°, 3° e 5° grado. Maggiore: 2 toni fino al 3° grado; minore: 1 tono e mezzo.',nx:'Conosci la triade: contiamo i semitoni di tutti i tipi di triade.',
+ ex:()=>{const tq=()=>{const r=Math.random()*7|0,t=pkf(['M','m']),N3=triad(r,t),C1='Maggiore (allegra)',C2='Minore (più triste)';return mc('Ascolta la triade: maggiore o minore?',t=='M'?C1:C2,[t=='M'?C2:C1],{au:()=>{stop();const a=A(),g=a.createGain();g.connect(a.destination);const t0=a.currentTime+.05;N3.forEach((n,i)=>tone(g,t0+i*.45,.9,frq(n.midi)));N3.forEach(n=>tone(g,t0+1.4,1.4,frq(n.midi)))}})};
+  const r=Math.random()*7|0,nn=t=>triad(r,t).map(n=>n.name).join(' – ');
+  return[tq(),tq(),mc('La triade è formata da…','fondamentale, terza e quinta',['prima, seconda e terza','tre note uguali']),mc(`Quali sono le note di ${NM[r]} maggiore?`,nn('M'),[nn('m'),nn('a')]),mc('Quale grado decide se la triade è maggiore o minore?','il 3° grado',['il 1° grado','il 5° grado'])]}},
+intervalli:{ob:'a costruire le triadi <b>contando i semitoni</b> dalla fondamentale.',ric:'Maggiore 0-4-7 · minore 0-3-7 · diminuita 0-3-6 · aumentata 0-4-8 · sus2 0-2-7 · sus4 0-5-7.',nx:'Bravissimi! Ora mettetevi alla prova con i giochi.',
+ ex:()=>{const{IV,nm}=window.IVX,sq=()=>{const p=pkf(pkf(IV)[2].slice(1));return mc(`Quanti semitoni ci sono dalla fondamentale alla ${p[1]}?`,String(p[2]),shf([2,3,4,5,6,7,8].filter(x=>x!=p[2])).slice(0,2).map(String))},
+  nq=()=>{const r=Math.random()*7|0,T=pkf(IV);return mc(`${T[2].map(p=>nm(r,p[0],p[2])).join(' – ')}: che triade è?`,T[0],shf(IV.filter(x=>x!=T).map(x=>x[0])).slice(0,2))};
+  return[sq(),sq(),nq(),nq(),mc('Nella triade sus4, al posto della terza c’è…','la quarta giusta (5 semitoni)',['la seconda maggiore (2 semitoni)','la quinta aumentata (8 semitoni)'])]}}};
+const XS={};
+function xShow(id){const S=XS[id],q=S.qs[S.i],Q=$('#xq_'+id);stop();S.done=false;S.tr=0;
+ $('#xp_'+id).textContent=`Domanda ${S.i+1} di ${S.qs.length} · Punti: ${S.sc}`;$('#xm_'+id).textContent='';$('#xn_'+id).style.display='none';
+ const H=`<div style="font-size:18px;font-weight:700;margin-bottom:6px">${q.q}</div>`;
+ if(q.tap){Q.innerHTML=H+`<div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><button class="pad" aria-label="Tamburo">TA!</button><div class="big xc" style="min-width:2ch"></div></div><div class="row2"><button class="pl" data-t="▶ Inizia">▶ Inizia</button></div>`;
+  const pad=Q.querySelector('.pad'),go=Q.querySelector('.row2 .pl'),cc=Q.querySelector('.xc');let taps=null,t0=0;
+  pad.onpointerdown=e=>{e.preventDefault();pad.classList.remove('bt');void pad.offsetWidth;pad.classList.add('bt');if(taps)taps.push(performance.now())};
+  go.onclick=()=>{if(S.done)return;toggle(go,()=>{const spb=60000/bpm;taps=[];t0=performance.now()+80;
+   play({beats:12,acc:4,onBeat:b=>{if(b==0)t0=performance.now();cc.textContent=b<4?b+1:'❤'},onEnd:()=>{cc.textContent='';if(!taps)return;const T=taps.map(x=>x-t0),tol=Math.min(230,Math.max(140,spb*.3)),used=new Set();let h=0;
+    for(let k=4;k<12;k++){let bi=-1,bd=1e9;T.forEach((x,j)=>{const d=Math.abs(x-k*spb);if(!used.has(j)&&d<bd){bd=d;bi=j}});if(bi>=0&&bd<=tol){used.add(bi);h++}}taps=null;
+    if(h>=6){S.done=true;S.sc++;$('#xm_'+id).textContent=`Hai preso ${h} battiti su 8: bravissimo!`;xNext(id)}
+    else if(!S.tr){S.tr=1;$('#xm_'+id).textContent=`Hai preso ${h} battiti su 8: riprova! (ne servono almeno 6)`}
+    else{S.done=true;$('#xm_'+id).textContent=`Hai preso ${h} battiti su 8. Ascolta bene il cuore e riprova con «Ricomincia».`;xNext(id)}}})})};return}
+ Q.innerHTML=H+(q.qr?'<div class="rh xqr"></div>':'')+(q.au?'<div class="row2"><button class="pl" data-t="▶ Ascolta">▶ Ascolta</button></div>':'')+`<div class="xo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,${q.o.some(o=>o.t)?'100%':'200px'}),1fr));gap:8px"></div>`;
+ if(q.qr)R(Q.querySelector('.xqr'),q.qr.t,{m:q.qr.m,sig:q.qr.sig,syl:1});
+ if(q.au){const b=Q.querySelector('.row2 .pl');b.onclick=()=>q.au(b)}
+ const O=Q.querySelector('.xo');O.innerHTML=q.o.map(o=>`<button class="opt">${o.t?'<div class="rh"></div>':o}</button>`).join('');
+ [...O.children].forEach((b,k)=>{const o=q.o[k];if(o.t)R(b.firstElementChild,o.t,{m:o.m,sig:o.m,syl:1});
+  b.onclick=()=>{if(S.done)return;S.done=true;stop();O.children[q.a].classList.add('ok');
+   if(k==q.a){S.sc++;$('#xm_'+id).textContent=pkf(['Esatto!','Bravissimo!','Perfetto!','Giusto!'])}else{b.classList.add('no');$('#xm_'+id).textContent='Non è giusto: la risposta corretta è in verde.'}xNext(id)}})}
+function xNext(id){const S=XS[id];S.i++;$('#xp_'+id).textContent=`Domanda ${S.i} di ${S.qs.length} · Punti: ${S.sc}`;const b=$('#xn_'+id);b.style.display='';b.textContent=S.i<S.qs.length?'Avanti →':'Vedi il risultato'}
+function xEnd(id){const S=XS[id],n=S.sc,N2=S.qs.length,st=Math.round(n/N2*5);stop();$('#xp_'+id).textContent='Esercitazione finita!';$('#xm_'+id).textContent='';$('#xn_'+id).style.display='none';
+ $('#xq_'+id).innerHTML=`<div class="big" style="color:#ffb703">${'★'.repeat(st)}<span style="opacity:.25">${'★'.repeat(5-st)}</span></div><p style="font-size:19px">Hai fatto <b>${n} su ${N2}</b>. ${n==N2?'Perfetto: puoi passare alla prossima lezione!':n>=N2*.6?'Bene! Rileggi la spiegazione dove hai sbagliato.':'Rileggi la lezione e rifai l’esercitazione.'}</p>`}
+function xStart(id){XS[id]={qs:LZ[id].ex(),i:0,sc:0};xShow(id)}
+PAGES.forEach(([id])=>{const L=LZ[id],sec=$('#'+id);if(!L||!sec)return;
+ const li=PAGES.findIndex(p=>p[0]==id),LT=PAGES.length-1;sec.insertAdjacentHTML('afterbegin',`<div class="card obj"><div class="lhd"><span class="lnum">Lezione ${li+1} di ${LT}</span><div class="lbar"><i style="width:${(li+1)/LT*100}%"></i></div></div><span class="olab">🎯 Oggi impariamo</span> ${L.ob}</div>`);
+ sec.insertAdjacentHTML('beforeend',`<div class="card exc" data-lab="ESERCITAZIONE"><h3>Esercitazione: mettiti alla prova!</h3><div class="tn" id="xp_${id}"></div><div id="xq_${id}"></div><div id="xm_${id}" style="font-weight:800;font-size:18px;min-height:1.5em;margin:6px 0"></div><div class="row2"><button class="pl" id="xn_${id}">Avanti →</button><button id="xr_${id}">Ricomincia</button>${L.btn?'<button class="pl" id="xbr">👏 Gioca a Batti il Ritmo!</button>':''}</div></div><div class="card ric"><b>📝 Ricorda</b>${L.ric}</div>`);
+ $('#xn_'+id).onclick=()=>{const S=XS[id];S.i>=S.qs.length?xEnd(id):xShow(id)};$('#xr_'+id).onclick=()=>xStart(id);xStart(id)});
+$('#xbr').onclick=()=>{location.hash='finale';setTimeout(()=>window.gfStart&&gfStart('batti'),80)};
 
 /* navigazione */
-$('#nav').innerHTML=PAGES.map(([h,t],i)=>`${h=='mano'?'<span class="sep"></span>':''}<a href="#${h}"${h=='finale'?' class="gtile"':''}><b>${h=='finale'?'★':i+1}</b>${t}${h=='finale'?'<small>giochi, ascolto, componi</small>':''}</a>`).join('');
+$('#nav').innerHTML=PAGES.map(([h,t],i)=>`${h=='triadi'?'<span class="sep"></span>':''}<a href="#${h}"${h=='finale'?' class="gtile"':''}><b>${h=='finale'?'★':i+1}</b>${t}${h=='finale'?'<small>giochi, ascolto, componi</small>':''}</a>`).join('');
 function show(){stop();let h=location.hash.slice(1);if(!PAGES.some(p=>p[0]==h))h='battito';
- $$('.pg').forEach(s=>s.hidden=s.id!=h);$$('#'+h+' .rh').forEach(ties);$$('#nav a').forEach(a=>a.classList.toggle('cur',a.hash=='#'+h));
- const i=PAGES.findIndex(p=>p[0]==h),n=PAGES[i+1];$('#nx').innerHTML=n?`<a class="nxt" href="#${n[0]}">Prossima lezione: ${n[1]} →</a>`:'';scrollTo(0,0)}
+ $$('.pg').forEach(s=>s.hidden=s.id!=h);$$('#'+h+' .rh').forEach(ties);$$('#nav a').forEach(a=>a.classList.toggle('cur',a.hash=='#'+h));{const nv=$('#nav'),a=$('#nav a.cur');if(a)nv.scrollLeft+=a.getBoundingClientRect().left-nv.getBoundingClientRect().left-nv.clientWidth/2+a.offsetWidth/2}
+ const i=PAGES.findIndex(p=>p[0]==h),n=PAGES[i+1];$('#nx').innerHTML=n?`${LZ[h]?`<p style="font-weight:800;margin:0 0 6px">${LZ[h].nx}</p>`:''}<a class="nxt" href="#${n[0]}">Prossima lezione: ${n[1]} →</a>`:'';scrollTo(0,0)}
 addEventListener('hashchange',show);show();
 }
 </script>
