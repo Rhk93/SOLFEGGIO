@@ -244,6 +244,19 @@ nav a.gtile.cur,:root[data-stile] nav a.gtile.cur{background:color-mix(in srgb,v
 #battito .row2 button{min-height:32px;font-size:14px;padding:2px 12px}#battito .dots i{width:16px;height:16px}#battito .dots i:first-child{width:22px;height:22px}
 .obj{border-left:7px solid var(--acc);font-size:17px}.obj b,.obj .olab{color:var(--acc)}.olab{font-weight:800}.pg{scroll-margin-top:64px}.ric{background:color-mix(in srgb,#ffb703 20%,var(--card));font-size:17px}.ric b{display:block;margin-bottom:2px}
 .ivs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.ivs .card{margin:0}.ivf{font-weight:800;font-size:15px;color:var(--mut)}.ivl{display:flex;flex-direction:column;gap:4px 12px;font-size:14px;font-weight:700;margin:4px 0}.ivl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+/* armonia e cadenze */
+.hst svg{width:100%;display:block;color:var(--ink)}.hst .hc{cursor:pointer}.hst .hb{fill:var(--acc);opacity:0;transition:opacity .1s}.hst .hc:hover .hb{opacity:.08}.hst .hc.on .hb{opacity:.28}
+.cdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px;margin-bottom:14px}:root main .cdg .card{margin:0!important;display:flex;flex-direction:column}
+.cdg .card>.pl{align-self:flex-start;margin-top:auto}.cdg p{margin:4px 0}.cdn{color:var(--acc);font-weight:800;font-size:15px}.cdt{margin:22px 0 8px!important}
+.sce{display:flex;align-items:center;gap:6px;font-size:26px;line-height:1.3;margin:4px 0}.sce span{display:inline-block;transition:transform .12s}.sce span.on{transform:translateY(-6px) scale(1.35)}.sce i{font-style:normal;font-size:14px;opacity:.5}
+.fra{font-style:italic;font-weight:700}.hgt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.hgt div{width:74px;height:60px;border:3px solid var(--ink);border-radius:12px 12px 6px 6px;display:grid;place-items:center;font-weight:800;font-size:18px;transition:transform .12s,background .12s}.hgt div.on{background:var(--acc);color:#fff;transform:translateY(-5px)}.hgt span{font-size:38px}
+.hfe{font-size:26px;line-height:1.2}.cards button.on{outline:4px solid var(--acc)}
+@media(prefers-reduced-motion:reduce){.sce span.on,.hgt div.on{transform:none}}
+main .vs .row2{border:0!important;background:none!important;padding:0!important;margin:8px 0 0}#hfam{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));margin-bottom:10px}
+.rvw{overflow-x:auto}.rvt{border-collapse:collapse;width:100%;font-size:16px}.rvt th{font-size:13px;text-align:left;color:var(--mut);padding:4px 10px}.rvt td{padding:5px 10px;border-top:1.5px solid color-mix(in srgb,var(--ink) 15%,transparent);font-weight:700}.rvt .hd td{background:color-mix(in srgb,var(--sup) 18%,transparent);font-weight:800}.rvt tr[data-rv]{cursor:pointer}.rvt tr.on td{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.fb{display:inline-flex;flex-direction:column;align-items:center;font-weight:800;line-height:1;color:var(--acc);font-size:20px;min-width:1.2em}.fb.g{font-size:38px}
+.rvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}.rvc,.rvm{border:2px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:16px;padding:10px 12px}.rvc h3{margin-bottom:2px}.rvr{display:flex;align-items:center;gap:14px}.rvr .hst{width:150px;flex:none}.rvc p,.rvm p{margin:2px 0;font-size:14.5px}.rvm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}.rvm .hst{width:190px}
+@media(max-width:700px){.rvt{font-size:14px}.rvt td,.rvt th{padding:5px 5px}}
 footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;font-size:14px}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto}.lab{grid-row:auto;grid-column:1/3}.row .rh,.row .dots{grid-column:1/3}.row .pl{grid-row:auto;grid-column:1/3;justify-self:start}}
 @media(prefers-reduced-motion:reduce){.heart,.tk,.dots i{transition:none}.heart.p{transform:scale(1.05)}.tk.on{transform:none}.opt.no{animation:none}}
@@ -351,6 +364,69 @@ footer{text-align:center;padding:10px 0 26px;color:var(--mut);font-weight:700;fo
   <p>Ogni triade si costruisce contando i <b>semitoni</b> dalla fondamentale. Il colore ci aiuta: <b style="color:#3a86ff">blu</b> la fondamentale, <b style="color:#00a6c7">ciano</b> la nota di mezzo, <b style="color:#ff4f6d">rosso</b> la quinta. Scegli la fondamentale, poi tocca ▶ per ascoltare.</p>
   <p style="margin:0">Fondamentale:</p><div class="row2" id="ivR"></div></div>
  <div class="ivs" id="ivG"></div>
+</section>
+
+<section class="pg" id="armonia">
+ <div class="card"><h2>L'armonia: le note diventano amiche</h2>
+  <p>Finora le note camminavano <b>in fila</b>, una dopo l'altra. Ma cosa succede se si prendono per mano e suonano <b>insieme</b>? Nasce l'<b>armonia</b>!</p>
+  <div class="vs"><div><b>🚶 La melodia</b>è una nota <b style="display:inline;font-size:inherit">dopo</b> l'altra, come bambini in fila per uno. È la parte che canti sotto la doccia.</div>
+  <div><b>🤸 L'armonia</b>sono più note <b style="display:inline;font-size:inherit">insieme</b>: gli accordi. Come una piramide umana: ognuno al suo posto e tutti si sostengono.</div></div>
+  <div class="eq">La melodia è il disegno, l'armonia sono i colori.</div>
+  <div class="row2"><button class="pl" data-t="▶ Solo melodia" id="hmA">▶ Solo melodia</button><button class="pl" data-t="▶ Melodia + armonia" id="hmB">▶ Melodia + armonia</button></div>
+  <p style="margin:0">È la stessa melodia: senti come cambia quando arrivano gli accordi?</p></div>
+ <div class="card"><h2>Note che vanno d'accordo e note che litigano</h2>
+  <div class="vs"><div><b>😊 Consonanza</b>Le note stanno bene insieme: il suono è calmo, riposato.<div class="row2"><button class="pl" data-t="▶ Do – Mi – Sol" id="hcO">▶ Do – Mi – Sol</button></div></div>
+  <div><b>😖 Dissonanza</b>Le note si pestano i piedi: il suono è teso e vuole muoversi.<div class="row2"><button class="pl" data-t="▶ Do – Re♭ – Sol♭" id="hdI">▶ Do – Re♭ – Sol♭</button></div></div></div>
+  <p style="margin:0">La dissonanza non è un errore: è il <b>pepe</b> della musica! Troppa pizzica, ma senza è tutto un po' insipido.</p></div>
+ <div class="card"><h2>La famiglia degli accordi</h2>
+  <p>Sulla scala di Do abitano <b>7 triadi</b>, una per ogni grado. Ognuna ha il suo carattere. Tocca per ascoltarle!</p>
+  <div class="cards" id="hfam"></div>
+  <div class="vs"><div><b>🏠 Tonica (I)</b>È <b style="display:inline;font-size:inherit">casa</b>: qui si riposa. I suoi amici sono il VI e il III.</div>
+  <div><b>🚲 Sottodominante (IV)</b>È la <b style="display:inline;font-size:inherit">passeggiata</b>: si esce di casa. Il suo amico è il II.</div>
+  <div><b>🧲 Dominante (V)</b>È la <b style="display:inline;font-size:inherit">calamita</b>: vuole tornare a casa! Il suo amico è il VII.</div></div>
+  <div class="eq">Casa → passeggiata → calamita → casa: tantissime canzoni fanno questo giro!</div></div>
+ <div class="card"><h2>Tensione e riposo</h2>
+  <p>Nell'accordo di <b>Sol</b> c'è il <b>Si</b>, che sta a un solo semitono dal Do: si chiama <b>sensibile</b> e non vede l'ora di salire. Se aggiungiamo anche il <b>Fa</b> abbiamo una nota in più, la <b>settima</b>: l'accordo diventa <b>Sol7</b> e tira ancora più forte!</p>
+  <div class="row2"><button class="pl" data-t="😬 Tendi l'elastico (Sol7)" id="htT">😬 Tendi l'elastico (Sol7)</button><button class="pl" data-t="😌 Lascialo andare (Do)" id="htR">😌 Lascialo andare (Do)</button></div>
+  <div class="tn" id="htM">Tendi l'elastico e aspetta: riesci a resistere?</div></div>
+ <div class="card"><h2>I rivolti: l'accordo fa le capriole</h2>
+  <p>Le note di una triade possono scambiarsi di posto. Se in basso c'è la fondamentale l'accordo è allo <b>stato fondamentale</b>; se c'è la terza è in <b>primo rivolto</b>; se c'è la quinta è in <b>secondo rivolto</b>. È sempre Do, ma a testa in giù!</p>
+  <div class="hst" id="hrv"></div><button class="pl" data-t="▶ Ascolta le capriole" id="hrvB">▶ Ascolta le capriole</button></div>
+ <div class="card"><h2>Il trenino degli accordi</h2>
+  <p>Una fila di accordi si chiama <b>giro armonico</b>. Tocca gli accordi per riempire i 4 vagoni, poi fai partire il treno! Oppure prova un giro famoso.</p>
+  <div class="row2" id="hgP"></div><div class="hgt" id="hgS"></div><div class="row2" id="hgC"></div>
+  <div class="row2"><button class="pl" data-t="🚂 Parti!" id="hgB">🚂 Parti!</button><button id="hgX">Svuota i vagoni</button></div><div class="tn" id="hgM"></div></div>
+</section>
+
+<section class="pg" id="rivolti">
+ <div class="card"><h2>I rivolti e i loro numeri</h2>
+  <p>Un accordo può avere in basso una nota diversa dalla fondamentale: è un <b>rivolto</b>. Per riconoscerlo si usano dei <b>numeri</b>: dicono <b>quanto sono lontane le altre note dalla nota più bassa</b>. Si conta sempre partendo dal <b>basso</b>!</p>
+  <div class="eq">Domanda magica: chi c'è al basso?</div></div>
+ <div class="card"><h2>📌 Lo schemino da ricordare</h2><div class="rvw"><table class="rvt" id="rvT"></table></div>
+  <p style="margin:10px 0 0"><b>6/4</b> e <b>4/6</b> sono la stessa cosa: si legge «quarta e sesta» ed è sempre il <b>secondo rivolto</b>. Il <b>primo rivolto</b> è <b>6</b> (cioè 6/3, «terza e sesta»).</p></div>
+ <div class="card"><h2>Perché proprio quei numeri? Contiamo!</h2><p>Prendiamo l'accordo di Do. La nota <b style="color:var(--acc)">colorata</b> è il basso: da lì contiamo le altre.</p><div class="rvg" id="rvA"></div>
+  <div class="eq" style="margin-top:12px">💡 Trucco: sale un numero alla volta! 5/3 → <u>6</u>/3 → 6/<u>4</u></div></div>
+ <div class="card"><h2>E con la settima? Il conto alla rovescia!</h2><p>L'accordo di settima ha 4 note, quindi ha <b>3 rivolti</b>. Prendiamo Sol7.</p><div class="rvg" id="rvB"></div>
+  <div class="eq" style="margin-top:12px">🚀 Trucco: 7 · 6 5 · 4 3 · 2 … è un conto alla rovescia!</div></div>
+ <div class="card"><h2>La macchina dei rivolti</h2><p>Scegli un accordo e fallo girare: la macchina ti dice nome e numeri.</p>
+  <div class="row2" id="rvR"></div><div class="row2" id="rvP"></div><div class="rvm" id="rvM"></div></div>
+</section>
+
+<section class="pg" id="cadenze">
+ <div class="card"><h2>Le cadenze: la punteggiatura della musica</h2>
+  <p>Quando parliamo usiamo il punto, la virgola, il punto interrogativo. Anche la musica! Una <b>cadenza</b> è un gruppetto di accordi che <b>chiude una frase</b> (o la lascia in sospeso).</p>
+  <div class="eq">Ogni cadenza è un modo diverso di finire una frase.</div>
+  <p style="margin-top:10px">Attenzione: si chiama cadenza anche l'<b>assolo</b> in cui un solista fa il fenomeno mentre l'orchestra aspetta. È un'altra cosa!</p></div>
+ <div class="card"><h2>Scegli il finale!</h2>
+  <p>L'inizio è sempre uguale: <b>Do – Fa – Sol</b>. Ma come va a finire la storia? Decidi tu!</p>
+  <div class="cards" id="cfin"></div><div class="tn" id="cfM" style="margin-top:8px;min-height:1.6em"></div></div>
+ <div class="card"><h2>Come si leggono le schede</h2>
+  <p style="margin:0">Sopra il rigo c'è il nome dell'accordo, sotto il grado e le note. La parentesi segna la cadenza; quello che viene prima serve solo a prepararla. Premi «Ascolta», oppure tocca un accordo per sentirlo da solo. «m» vuol dire minore. I libri a volte usano nomi diversi: dove succede, c'è scritto.</p></div>
+ <div id="cads"></div>
+ <div class="card"><h3>Forte o debole? Cadenza maschile e femminile</h3>
+  <p>Sono i nomi tradizionali che dicono <b>su quale battito</b> arriva l'ultimo accordo.</p>
+  <div class="vs"><div><b>Maschile</b>L'ultimo accordo arriva sul battito <b style="display:inline;font-size:inherit">forte</b>: TA-DÀ!<div class="row2"><button class="pl" data-t="▶ Ascolta" id="cmM">▶ Ascolta</button></div></div>
+  <div><b>Femminile</b>L'ultimo accordo arriva sul battito <b style="display:inline;font-size:inherit">debole</b>: si posa piano piano.<div class="row2"><button class="pl" data-t="▶ Ascolta" id="cmF">▶ Ascolta</button></div></div></div></div>
 </section>
 
 <section class="pg" id="battuta">
@@ -693,7 +769,7 @@ theme();zoom();gen();
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const PAGES=[['battito','Il Battito'],['andamenti','Andamenti (velocità)'],['figure','Figure e pause'],['ritmo','Il Ritmo'],['battuta','La battuta e il tempo'],['mano','Movimento della mano'],['tempi','Tempi semplici e composti'],['punto','Punto di valore'],['legatura','Legatura di valore'],['terzine','Le terzine'],['filastrocca','Filastrocca'],['triadi','Le triadi'],['intervalli','Intervalli nelle triadi'],['finale','Giochi ed esercitazioni']];
+const PAGES=[['battito','Il Battito'],['andamenti','Andamenti (velocità)'],['figure','Figure e pause'],['ritmo','Il Ritmo'],['battuta','La battuta e il tempo'],['mano','Movimento della mano'],['tempi','Tempi semplici e composti'],['punto','Punto di valore'],['legatura','Legatura di valore'],['terzine','Le terzine'],['filastrocca','Filastrocca'],['triadi','Le triadi'],['intervalli','Intervalli nelle triadi'],['armonia','L\'armonia'],['rivolti','I rivolti'],['cadenze','Le cadenze'],['finale','Giochi ed esercitazioni']];
 const T={w:{l:4,k:'w',s:'TA-A-A-A',n:'Semibreve'},h:{l:2,k:'h',s:'TA-A',n:'Minima'},q:{l:1,k:'q',s:'TA',n:'Semiminima'},e:{l:1,k:'ee',s:'TI-TI',sub:1,n:'Due crome'},c:{l:.5,k:'c',s:'TI'},rw:{l:4,k:'rw',s:'SST',rest:1},rh:{l:2,k:'rh',s:'SST',rest:1},r:{l:1,k:'rq',s:'SST',rest:1,n:'Pausa'},rc:{l:.5,k:'rc',s:'sst',rest:1},hd:{l:3,k:'hd',s:'TA-A-A',n:'Minima puntata'},qd:{l:1.5,k:'qd',s:'TA-I',n:'Semiminima puntata'},e3:{l:1,k:'e3',s:'TI-TI-TI',sub:3},t3:{l:1,k:'t3',s:'TER-ZI-NA',sub:3}};
 const D=t=>T[t.replace('~','')];
 let bpm=90,inst='soft';
@@ -980,6 +1056,110 @@ trDraw();
   if(arp){P.forEach(p=>tone(g,t0+3*st,1.4,frq(base+p[2])));tm.push(setTimeout(()=>ivDraw(c,3),(3*st+.05)*1000))}
   tm.push(setTimeout(()=>ivDraw(),(3*st+1.7)*1000))}
  window.IVX={IV,nm};ivDraw()}
+
+/* armonia e cadenze */
+{const NL='CDEFGAB',pn=s=>{const m=s.match(/^([A-G])([#b]?)(\d)$/),L=NL.indexOf(m[1]),a=m[2]=='#'?1:m[2]=='b'?-1:0;return{st:L+7*+m[3],midi:12+NMI[L]+12*+m[3]+a,a,nm:NM[L]+accS(a)}};
+ const ch=(name,g,b,u)=>({name,g,b:pn(b),u:u.split(' ').map(pn)}),mids=c=>[c.b,...c.u].map(n=>n.midi);
+ /* esecuzione: ev=[{s,l,m:[midi],v}], mk=[{s,f}] in battiti */
+ function hPlay(btn,ev,mk,tot,onEnd,q=1){toggle(btn,()=>{const a=A(),g=a.createGain();g.gain.value=inst=='chitarra'?.32:.6;g.connect(a.destination);const sp=60/bpm*q,t0=a.currentTime+.08,Rn={g,tm:[],end:onEnd};run=Rn;
+  ev.forEach(e=>e.m.forEach(m=>{let d=g;if(e.v){d=a.createGain();d.gain.value=e.v;d.connect(g)}tone(d,t0+e.s*sp,e.l*sp*.97,frq(m))}));
+  (mk||[]).forEach(k=>Rn.tm.push(setTimeout(k.f,(.08+k.s*sp)*1000)));Rn.tm.push(setTimeout(()=>{if(run===Rn)stop()},(.12+tot*sp)*1000))})}
+ function once(m,l=1.4){stop();const a=A(),g=a.createGain();g.gain.value=inst=='chitarra'?.32:.6;g.connect(a.destination);run={g,tm:[]};m.forEach(x=>tone(g,a.currentTime+.04,l,frq(x)))}
+ const seqP=(btn,C,onI,onEnd,len=2)=>{const ev=[],mk=[];let s=0;C.forEach((c,i)=>{const l=i==C.length-1?len*1.6:len;ev.push({s,l,m:mids(c)});mk.push({s,f:()=>onI&&onI(i)});s+=l});hPlay(btn,ev,mk,s,onEnd)};
+ /* doppio pentagramma */
+ function staff(C,core,o={}){const W=66,X0=50,w=X0+C.length*W+4,T=48,B=o.one?0:122,H=o.one?142:230;let g='';
+  const ln=(x1,x2,y,s=1.3)=>`<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="${s}"/>`;
+  C.forEach((c,i)=>{const x=X0+i*W;g+=`<g class="hc" data-c="${i}"><rect class="hb" x="${x+1}" y="2" width="${W-2}" height="${H-4}" rx="9"/><rect x="${x}" y="0" width="${W}" height="${H}" fill="transparent"/>`;
+   const head=(n,y,dx,lo,hi,hb)=>{const cx=x+W/2+3+dx;let h='';for(let l=lo+9;l<=y+.1;l+=9)h+=ln(cx-10,cx+10,l);for(let l=hi-9;l>=y-.1;l-=9)h+=ln(cx-10,cx+10,l);
+    h+=`<ellipse cx="${cx}" cy="${y}" rx="6.6" ry="4.3" fill="${hb?'var(--acc)':'none'}" stroke="${hb?'var(--acc)':'currentColor'}" stroke-width="2.4"/>`;if(n.a)h+=`<text x="${x+W/2-13}" y="${y+5}" font-size="15" font-weight="800" text-anchor="middle" fill="currentColor">${accS(n.a)}</text>`;return h};
+   const U=o.one?[c.b,...c.u]:c.u;U.forEach((n,k)=>g+=head(n,T+36-(n.st-30)*4.5,k&&n.st-U[k-1].st==1?13:0,T+36,T,o.hb&&!k));
+   if(!o.one)g+=head(c.b,B+36-(c.b.st-18)*4.5,0,B+36,B);
+   const t=(y,s,z,op=1)=>`<text x="${x+W/2}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="800" fill="currentColor" opacity="${op}">${s}</text>`;
+   g+=t(17,c.name,c.name.length>7?12:14.5)+t(o.one?116:193,c.g,14)+t(o.one?133:208,U.map(n=>n.nm).join(' '),o.one||U.length<4?10.5:9,.85)+(o.one?'':t(222,'basso '+c.b.nm,10.5,.7))+'</g>'});
+  for(let k=0;k<5;k++)g+=ln(4,w-4,T+k*9)+(o.one?'':ln(4,w-4,B+k*9));
+  g+=o.one?'':`<path d="M4 ${T}V${B+36}M${w-4} ${T}V${B+36}" stroke="currentColor" stroke-width="2"/>`;
+  g+=`<g transform="translate(2 ${T-30}) scale(.75)" fill="currentColor">${CLEF}</g>`;
+  if(!o.one){const y=B+9;g+=`<g pointer-events="none"><circle cx="15" cy="${y}" r="3.6" fill="currentColor"/><path d="M12 ${y}C11 ${y-11} 30 ${y-13} 30 ${y+3}C30 ${y+14} 21 ${y+21} 11 ${y+25}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="35.5" cy="${y-4.5}" r="2" fill="currentColor"/><circle cx="35.5" cy="${y+4.5}" r="2" fill="currentColor"/></g>`}
+  if(core!=null)g+=`<path d="M${X0+core*W+6} 29V24H${w-10}V29" fill="none" stroke="var(--acc)" stroke-width="2.6"/>`;
+  return `<svg viewBox="0 0 ${w} ${H}" style="max-width:${Math.round(w*1.25)}px">${g}</svg>`}
+ const hon=(el,i)=>{el.querySelectorAll('.hc').forEach((x,k)=>x.classList.toggle('on',k==i));el.querySelectorAll('.sce span').forEach((x,k)=>x.classList.toggle('on',k==i))};
+ const tap=(el,C)=>el.querySelectorAll('.hc').forEach(x=>x.onclick=()=>{const i=+x.dataset.c;once(mids(C[i]));hon(el,i);run.tm.push(setTimeout(()=>hon(el,-1),1300));run.end=()=>hon(el,-1)});
+
+ /* accordi di base in Do */
+ const K={I:ch('Do','I','C3','E4 G4 C5'),IV:ch('Fa','IV','F3','F4 A4 C5'),V:ch('Sol','V','G2','D4 G4 B4'),VI:ch('Lam','VI','A2','C4 E4 C5'),II:ch('Rem','II','D3','D4 F4 A4'),III:ch('Mim','III','E3','E4 G4 B4'),VII:ch('Si dim','VII','B2','D4 F4 B4'),V7:ch('Sol7','V7','G2','F4 G4 B4')};
+
+ /* lezione armonia */
+ const MEL=[[0,1,76],[1,1,76],[2,1,77],[3,1,79],[4,1,81],[5,1,81],[6,2,72],[8,1,79],[9,1,77],[10,1,74],[11,1,71],[12,4,72]].map(([s,l,m])=>({s,l,m:[m],v:.95}));
+ const ACC=[[0,4,[48,64,67]],[4,4,[53,57,60,65]],[8,4,[43,59,62,65]],[12,4,[48,55,60,64]]].map(([s,l,m])=>({s,l,m,v:.6}));
+ $('#hmA').onclick=e=>hPlay(e.currentTarget,MEL,0,16,null,.6);$('#hmB').onclick=e=>hPlay(e.currentTarget,MEL.concat(ACC),0,16,null,.6);
+ $('#hcO').onclick=e=>hPlay(e.currentTarget,[{s:0,l:3,m:[60,64,67]}],0,3);$('#hdI').onclick=e=>hPlay(e.currentTarget,[{s:0,l:3,m:[60,61,66]}],0,3);
+ const FM=[['I','🏠','la casa'],['II','🎒','l’aiutante della passeggiata'],['III','🌙','il sognatore'],['IV','🚲','la passeggiata'],['V','🧲','la calamita'],['VI','🌧️','il cugino malinconico'],['VII','👻','il fifone']];
+ $('#hfam').innerHTML=FM.map(([k,e,t])=>`<button data-hf="${k}"><span class="hfe">${e}</span><b>${k} · ${K[k].name}</b><small>${t}</small></button>`).join('');
+ $$('[data-hf]').forEach(b=>b.onclick=()=>once(mids(K[b.dataset.hf])));
+ $('#htT').onclick=e=>{$('#htM').textContent='Uuuuh… che tensione! Ora liberalo!';hPlay(e.currentTarget,[{s:0,l:5,m:mids(K.V7)}],0,5)};
+ $('#htR').onclick=e=>{$('#htM').textContent='Aaaah… che sollievo! Siamo a casa.';hPlay(e.currentTarget,[{s:0,l:3.5,m:mids(K.I)}],0,3.5)};
+ const RV=[ch('Do','fondam.','C4','E4 G4'),ch('Do/Mi','1° rivolto','E4','G4 C5'),ch('Do/Sol','2° rivolto','G4','C5 E5')];
+ $('#hrv').innerHTML=staff(RV,null,{one:1});tap($('#hrv'),RV);$('#hrvB').onclick=e=>seqP(e.currentTarget,RV,i=>hon($('#hrv'),i),()=>hon($('#hrv'),-1));
+ const GP=[['Giro di Do',['I','VI','IV','V'],'Il re dei falò in spiaggia!'],['Giro pop',['I','V','VI','IV'],'Lo senti in tantissime canzoni alla radio.'],['Giro classico',['I','IV','V','I'],'Casa, passeggiata, calamita, casa!']];let gs=['I','VI','IV','V'];
+ const gD=m=>{$('#hgS').innerHTML='<span>🚂</span>'+[0,1,2,3].map(i=>`<div>${gs[i]?K[gs[i]].name:'?'}</div>`).join('');if(m!=null)$('#hgM').textContent=m};
+ $('#hgP').innerHTML=GP.map((x,i)=>`<button data-gp="${i}">${x[0]}</button>`).join('');$('#hgC').innerHTML=FM.map(([k])=>`<button data-gc="${k}">${K[k].name}</button>`).join('');
+ $$('[data-gp]').forEach(b=>b.onclick=()=>{stop();const x=GP[b.dataset.gp];gs=[...x[1]];gD(x[2])});
+ $$('[data-gc]').forEach(b=>b.onclick=()=>{if(gs.length>3){stop();gD('Il treno è pieno: svuota i vagoni!');return}once(mids(K[b.dataset.gc]));gs.push(b.dataset.gc);gD(gs.length==4?'Tutti a bordo! Premi «Parti!»':'')});
+ $('#hgX').onclick=()=>{stop();gs=[];gD('Scegli 4 accordi.')};
+ $('#hgB').onclick=e=>{if(!gs.length){gD('Scegli almeno un accordo!');return}const C=gs.map(k=>K[k]),on=i=>[...$('#hgS').querySelectorAll('div')].forEach((d,k)=>d.classList.toggle('on',k==i));seqP(e.currentTarget,C.concat(C),i=>on(i%C.length),()=>on(-1))};gD('');
+
+ /* lezione rivolti */
+ const PS=[['🧍','Stato fondamentale','la fondamentale',[5,3],'di solito non si scrive'],['🤸','Primo rivolto','la terza',[6,3],'si scrive solo 6'],['🙃','Secondo rivolto','la quinta',[6,4],'si scrive 6/4'],
+  ['🧍','Stato fondamentale','la fondamentale',[7],'si scrive 7'],['🤸','Primo rivolto','la terza',[6,5],'si scrive 6/5'],['🙃','Secondo rivolto','la quinta',[4,3],'si scrive 4/3'],['🌀','Terzo rivolto','la settima',[2],'si scrive 2 (o 4/2)']];
+ const fb=(p,g)=>`<span class="fb${g?' g':''}">${PS[p][3].map(n=>`<span>${n}</span>`).join('')}</span>`;
+ const ORD=['','','2ª','3ª','4ª','5ª','6ª','7ª'],RN=['Do','Rem','Mim','Fa','Sol','Lam','Si dim'];
+ /* r: grado della scala, p: posizione (0-2 triade, 3-6 settima) */
+ const rvC=(r,p)=>{const sv=p>2,k=sv?p-3:p;let d=(sv?[0,2,4,6]:[0,2,4]).map(x=>x+r+(r==6?21:28));for(let i=0;i<k;i++)d.push(d.shift()+7);if(sv&&k==3)d=d.map(x=>x-7);const n=d.map(x=>NL[x%7]+Math.floor(x/7)),nm=RN[r]+(sv?'7':''),b=pn(n[0]).nm;return ch(k?nm+'/'+b:nm,'',n[0],n.slice(1).join(' '))};
+ const cnt=c=>c.u.map(n=>`${c.b.nm} → ${n.nm} = <b>${ORD[n.st-c.b.st+1]}</b>`).join('<br>');
+ const rvH=(r,p)=>{const c=rvC(r,p);return `<div class="rvc" data-rc="${r}-${p}"><h3>${PS[p][0]} ${PS[p][1]}</h3><p>Al basso: <b>${PS[p][2]}</b> (${c.b.nm})</p><div class="rvr"><div class="hst">${staff([c],null,{one:1,hb:1})}</div>${fb(p,1)}</div><p>${cnt(c)}</p><p style="color:var(--mut);font-weight:700">${PS[p][4]}</p></div>`};
+ $('#rvA').innerHTML=[0,1,2].map(p=>rvH(0,p)).join('');$('#rvB').innerHTML=[3,4,5,6].map(p=>rvH(4,p)).join('');
+ $$('[data-rc]').forEach(el=>{const[r,p]=el.dataset.rc.split('-').map(Number);tap(el,[rvC(r,p)])});
+ const rw=p=>{const c=rvC(p>2?4:0,p);return `<tr data-rv="${p}"><td>${PS[p][0]} ${PS[p][1]}</td><td>${PS[p][2]}</td><td>${fb(p)}</td><td>${[c.b,...c.u].map((n,i)=>i?n.nm:`<u>${n.nm}</u>`).join(' ')}</td></tr>`};
+ $('#rvT').innerHTML=`<tr><th>Posizione</th><th>Al basso c’è…</th><th>Numeri</th><th>Esempio</th></tr><tr class="hd"><td colspan="4">Triadi (3 note) · Do</td></tr>${[0,1,2].map(rw).join('')}<tr class="hd"><td colspan="4">Accordi di settima (4 note) · Sol7</td></tr>${[3,4,5,6].map(rw).join('')}`;
+ $$('[data-rv]').forEach(t=>t.onclick=()=>{const p=+t.dataset.rv;once(mids(rvC(p>2?4:0,p)));t.classList.add('on');run.end=()=>t.classList.remove('on');run.tm.push(setTimeout(()=>t.classList.remove('on'),1300))});
+ let vr=0,vp=0;const rvD=snd=>{const c=rvC(vr,vp);$('#rvR').innerHTML=RN.map((n,i)=>`<button data-vr="${i}"${i==vr?' class="pl"':''}>${n}</button>`).join('');$('#rvP').innerHTML=[0,1,2].map(p=>`<button data-vp="${p}"${p==vp?' class="pl"':''}>${PS[p][0]} ${PS[p][1]}</button>`).join('');
+  $('#rvM').innerHTML=`<div class="hst">${staff([c],null,{one:1,hb:1})}</div>${fb(vp,1)}<div><h3>${RN[vr]}: ${PS[vp][1].toLowerCase()}</h3><p>Al basso: <b>${PS[vp][2]}</b> (${c.b.nm})</p><p>${cnt(c)}</p></div>`;tap($('#rvM'),[c]);
+  $$('[data-vr]').forEach(b=>b.onclick=()=>{vr=+b.dataset.vr;rvD(1)});$$('[data-vp]').forEach(b=>b.onclick=()=>{vp=+b.dataset.vp;rvD(1)});if(snd)once(mids(c))};rvD();
+
+ /* lezione cadenze */
+ const FIN=[['🏠','A casa','cadenza perfetta',['I'],'Punto! Siamo arrivati a casa.'],['✋','Fermi lì!','cadenza sospesa',[],'E poi…? La musica resta con il piede alzato!'],['🙀','Sorpresa!','cadenza d’inganno',['VI'],'Ops! Abbiamo suonato alla porta del vicino!']];
+ $('#cfin').innerHTML=FIN.map((f,i)=>`<button data-cf="${i}"><span class="hfe">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></button>`).join('');
+ $$('[data-cf]').forEach(b=>b.onclick=()=>{stop();const f=FIN[b.dataset.cf],C=['I','IV','V',...f[3]].map(k=>K[k]),tmp=document.createElement('button');tmp.dataset.t='';$('#cfM').textContent='🎵 …';b.classList.add('on');
+  seqP(tmp,C,i=>{if(i==C.length-1)$('#cfM').textContent=f[0]+' '+f[4]},()=>b.classList.remove('on'))});
+ const m1=ch('Dom','I','C3','Eb4 G4 C5'),am=ch('Lam','I','A2','E4 A4 C5');
+ const CAD=[['⭐ Le quattro famose',[
+  ['Cadenza perfetta','V → I','Il punto fermo.','La calamita torna a casa: è il finale più sicuro che c’è! Basso dal 5° al 1° grado e tonica anche in alto. Si chiama anche autentica.','«Ho finito i compiti.»','🏠🧲🏠',1,[K.I,K.V,K.I]],
+  ['Cadenza sospesa','… → V','La virgola.','Ci fermiamo sulla dominante, con il piede alzato. La musica deve per forza continuare! Si chiama anche semicadenza.','«Ho finito i compiti, ma…»','🏠🚲✋',1,[K.I,K.IV,ch('Sol','V','G3','D4 G4 B4')]],
+  ['Cadenza plagale','IV → I','L’Amen.','Si torna a casa dalla passeggiata, senza calamita. È dolce e solenne: si sente spesso sull’«Amen» alla fine dei canti di chiesa.','«E così sia.»','🏠🚲🏠',1,[K.I,K.IV,K.I]],
+  ['Cadenza d’inganno','V → VI','Lo scherzetto!','Tutti aspettano casa… e invece si apre la porta del vicino! Al posto del I arriva il VI grado.','«Ho finito i comp… oh, un gatto!»','🏠🧲🙀',1,[K.I,K.V,K.VI]]]],
+ ['🔎 Le cugine',[
+  ['Cadenza imperfetta','V → I (più leggera)','Il punto scritto a matita.','Torniamo a casa, ma in punta di piedi: in alto non c’è la tonica, oppure un accordo è in rivolto. Attenzione: alcuni libri chiamano «imperfetta» la sospesa.','«Ho finito. Credo.»','🏠🧲🏡',1,[ch('Do','I','C3','G4 C5 E5'),ch('Sol','V','G2','G4 B4 D5'),ch('Do','I','C3','G4 C5 E5')]],
+  ['Cadenza evitata','V → altro accordo','La fuga!','La calamita tira, ma noi scappiamo verso un altro accordo che vuole ancora muoversi, e il viaggio continua.','«Sto per finire… anzi no!»','🏠🧲🏃🌳',1,[K.I,K.V,ch('Do7/Si♭','V7 di IV','Bb2','E4 G4 C5'),ch('Fa/La','IV6','A2','F4 A4 C5')]],
+  ['Cadenza plagale minore','IV minore → I','L’Amen con la lacrimuccia.','È come la plagale, ma il La diventa La♭: un attimo di nostalgia prima di tornare a casa.','«Ciao, estate…»','🏠🥲🏠',1,[K.I,ch('Fam','IV min.','F3','F4 Ab4 C5'),K.I]],
+  ['Cadenza frigia','IV6 → V (in minore)','Il punto interrogativo misterioso.','È una sospesa in minore: il basso scende di un semitono, dal Fa al Mi, come un gatto sulle scale.','«Chi va là?»','🌙🐈❓',1,[am,ch('Rem/Fa','IV6','F2','D4 A4 D5'),ch('Mi','V','E2','B3 G#4 E5')]]]],
+ ['🎁 Le cadenze con la sorpresa dentro',[
+  ['Composta consonante','I⁶₄ → V → I','Il «rullo di tamburi».','Prima del V, sul basso Sol, spunta un Do in secondo rivolto (quarta e sesta): ci fa aspettare il finale.','«E il vincitore èèè…»','🏠🚲🥁🧲🏠',2,[K.I,K.IV,ch('Do/Sol','I⁶₄','G2','E4 G4 C5'),K.V,K.I]],
+  ['Composta dissonante','V⁴ → V³ → I','Il sassolino nella scarpa.','Nel Sol c’è un Do che non vuole andarsene: pizzica, poi scivola sul Si e tutto si sistema.','«Ahi ahi… ah, ecco!»','🏠🚲😣🧲🏠',2,[K.I,K.IV,ch('Solsus4','V⁴','G2','D4 G4 C5'),K.V,K.I]],
+  ['Cadenza doppia','V – ⁶₄ – ⁴ – ³ → I','Il gran finale di fuochi d’artificio.','Il basso resta fermo sul Sol mentre sopra le note ballano: normale, quarta e sesta, quarta, terza… e poi casa! Molto amata nel Settecento.','«Signore e signoriii… fine!»','🧲🥁😣🧲🏠',0,[K.V,ch('Do/Sol','V⁶₄','G2','E4 G4 C5'),ch('Solsus4','V⁴','G2','D4 G4 C5'),ch('Sol','V³','G2','D4 G4 B4'),K.I]],
+  ['Terza piccarda','V → I maggiore (in minore)','Il sole dopo il temporale.','Il brano è in minore, ma l’ultimo accordo diventa maggiore: il Mi♭ si trasforma in Mi. Non è proprio una cadenza a sé, ma un finale speciale!','«Pioveva… ma ecco il sole!»','🌧️🧲🌞',1,[m1,K.V,K.I]],
+  ['Cadenza napoletana','II♭6 → V → I','Il colpo di teatro.','Prima della dominante arriva l’accordo sul 2° grado abbassato (Re♭), con il Fa al basso: drammatico come all’opera!','«Oh cielo, che destino!»','🌧️🎭🧲🌧️',1,[m1,ch('Re♭/Fa','II♭6','F3','F4 Ab4 Db5'),ch('Sol','V','G3','D4 G4 B4'),m1]]]],
+ ['🌍 In giro per il mondo e nel tempo',[
+  ['Cadenza andalusa','I – VII – VI – V (in minore)','Olé!','Una scala che scende in quattro gradini: è il cuore del flamenco. Perfetta per la chitarra!','«¡Olé!»','💃🪭👏🌹',0,[am,ch('Sol','VII','G2','D4 G4 B4'),ch('Fa','VI','F2','C4 F4 A4'),ch('Mi','V','E2','B3 E4 G#4')]],
+  ['Cadenza jazz','II7 → V7 → I7+','Con gli occhiali da sole.','La più usata nel jazz: tre accordi con la settima, morbidi come un divano.','«Ehi, che stile!»','🎷🎹😎',0,[ch('Rem7','II7','D3','F4 A4 C5'),ch('Sol7','V7','G2','F4 G4 B4'),ch('Do7+','I7+','C3','E4 G4 B4')]],
+  ['Cadenza modale (rock)','VII♭ → I','La chitarra elettrica.','Si arriva a casa dal piano di sotto: un tono intero, senza sensibile. Grintosa!','«Yeah!»','🏠🎸🤘',1,[K.I,ch('Si♭','VII♭','Bb2','D4 F4 Bb4'),K.I]],
+  ['Cadenza di Landini','7° → 6° → 8° grado','Il finale dei cavalieri.','Ha circa 700 anni! In alto la sensibile scende un gradino prima di saltare alla tonica. Prende il nome da Francesco Landini, musicista del Trecento. Alla fine non c’è la terza: suona vuoto e antico.','«Messere, abbiam finito!»','🏰🐴👑',0,[ch('','7°','G3','B4 E5'),ch('','6°','G3','B4 D5'),ch('','8°','F3','C5 F5')]]]]];
+ const CL=[];$('#cads').innerHTML=CAD.map(([t,L])=>`<h2 class="cdt">${t}</h2><div class="cdg">${L.map(c=>{const i=CL.push(c)-1;return `<div class="card" id="cd${i}"><h3>${c[0]}</h3><div class="cdn">${c[1]} · ${c[2]}</div><p>${c[3]}</p><div class="fra">${c[4]}</div><div class="sce">${[...new Intl.Segmenter('it',{granularity:'grapheme'}).segment(c[5])].map(x=>`<span>${x.segment}</span>`).join('<i>→</i>')}</div><div class="hst">${staff(c[7],c[6])}</div><button class="pl" data-t="▶ Ascolta">▶ Ascolta</button></div>`}).join('')}</div>`).join('');
+ CL.forEach((c,i)=>{const el=$('#cd'+i);tap(el,c[7]);el.querySelector('.pl').onclick=e=>seqP(e.currentTarget,c[7],k=>hon(el,k),()=>hon(el,-1))});
+ /* metronomo leggero: il primo accordo della battuta e' piu' forte */
+ const mf=(b,E)=>hPlay(b,E.map(([s,l,k,v])=>({s,l,m:mids(K[k]),v})),0,8);
+ $('#cmM').onclick=e=>mf(e.currentTarget,[[0,1,'I',1],[1,1,'IV',.45],[2,1,'V',.6],[3,1,'V7',.45],[4,3.5,'I',1]]);
+ $('#cmF').onclick=e=>mf(e.currentTarget,[[0,1,'I',1],[1,1,'IV',.45],[2,2,'IV',.6],[4,2,'V7',1],[6,2,'I',.35]]);
+ window.ARM={K,seqP,CL,PS,fb,rvC,RN}}
 
 /* torta */
 const PCOL=['#ff4f6d','#1fae9e','#ffb703','#7b61ff','#fb8500','#3a86ff','#8ac926','#f15bb5'];
@@ -1413,10 +1593,31 @@ triadi:{ob:'cos’è una <b>triade</b> e la differenza tra <b>maggiore</b> e <b>
  ex:()=>{const tq=()=>{const r=Math.random()*7|0,t=pkf(['M','m']),N3=triad(r,t),C1='Maggiore (allegra)',C2='Minore (più triste)';return mc('Ascolta la triade: maggiore o minore?',t=='M'?C1:C2,[t=='M'?C2:C1],{au:()=>{stop();const a=A(),g=a.createGain();g.connect(a.destination);const t0=a.currentTime+.05;N3.forEach((n,i)=>tone(g,t0+i*.45,.9,frq(n.midi)));N3.forEach(n=>tone(g,t0+1.4,1.4,frq(n.midi)))}})};
   const r=Math.random()*7|0,nn=t=>triad(r,t).map(n=>n.name).join(' – ');
   return[tq(),tq(),mc('La triade è formata da…','fondamentale, terza e quinta',['prima, seconda e terza','tre note uguali']),mc(`Quali sono le note di ${NM[r]} maggiore?`,nn('M'),[nn('m'),nn('a')]),mc('Quale grado decide se la triade è maggiore o minore?','il 3° grado',['il 1° grado','il 5° grado'])]}},
-intervalli:{ob:'a costruire le triadi <b>contando i semitoni</b> dalla fondamentale.',ric:'Maggiore 0-4-7 · minore 0-3-7 · diminuita 0-3-6 · aumentata 0-4-8 · sus2 0-2-7 · sus4 0-5-7.',nx:'Bravissimi! Ora mettetevi alla prova con i giochi.',
+intervalli:{ob:'a costruire le triadi <b>contando i semitoni</b> dalla fondamentale.',ric:'Maggiore 0-4-7 · minore 0-3-7 · diminuita 0-3-6 · aumentata 0-4-8 · sus2 0-2-7 · sus4 0-5-7.',nx:'Sai costruire gli accordi: ora scopriamo come vivono insieme, nell’armonia!',
  ex:()=>{const{IV,nm}=window.IVX,sq=()=>{const p=pkf(pkf(IV)[2].slice(1));return mc(`Quanti semitoni ci sono dalla fondamentale alla ${p[1]}?`,String(p[2]),shf([2,3,4,5,6,7,8].filter(x=>x!=p[2])).slice(0,2).map(String))},
   nq=()=>{const r=Math.random()*7|0,T=pkf(IV);return mc(`${T[2].map(p=>nm(r,p[0],p[2])).join(' – ')}: che triade è?`,T[0],shf(IV.filter(x=>x!=T).map(x=>x[0])).slice(0,2))};
-  return[sq(),sq(),nq(),nq(),mc('Nella triade sus4, al posto della terza c’è…','la quarta giusta (5 semitoni)',['la seconda maggiore (2 semitoni)','la quinta aumentata (8 semitoni)'])]}}};
+  return[sq(),sq(),nq(),nq(),mc('Nella triade sus4, al posto della terza c’è…','la quarta giusta (5 semitoni)',['la seconda maggiore (2 semitoni)','la quinta aumentata (8 semitoni)'])]}},
+armonia:{ob:'cosa succede quando le note suonano <b>insieme</b>: l’armonia.',ric:'Melodia = note in fila; armonia = note insieme. Tonica (I) = casa, sottodominante (IV) = passeggiata, dominante (V) = calamita.',nx:'Gli accordi sanno fare le capriole: impariamo i numeri per riconoscerle!',
+ ex:()=>{const{K,seqP}=window.ARM,r=Math.random()<.5,A1='Una melodia (una nota alla volta)',A2='Un accordo (note insieme)',c=Math.random()<.5,B1='Consonanza 😊',B2='Dissonanza 😖',F=pkf([['Tonica (I)','la casa 🏠'],['Sottodominante (IV)','la passeggiata 🚲'],['Dominante (V)','la calamita 🧲']]),h=Math.random()<.5,H1='Sì, siamo a casa',H2='No, vuole ancora muoversi',P=n=>({b:{midi:n[0]},u:n.slice(1).map(m=>({midi:m}))});
+  return[mc('Ascolta: che cosa senti?',r?A1:A2,[r?A2:A1],{au:b=>r?seqP(b,[60,64,67,72].map(n=>P([n])),null,null,1):seqP(b,[K.I])}),
+  mc('Ascolta: consonanza o dissonanza?',c?B1:B2,[c?B2:B1],{au:b=>seqP(b,[P(c?[60,64,67]:[60,61,66])])}),
+  mc(`${F[0]}: chi è?`,F[1],['la casa 🏠','la passeggiata 🚲','la calamita 🧲'].filter(x=>x!=F[1])),
+  mc('Ascolta: alla fine la musica è arrivata a casa?',h?H1:H2,[h?H2:H1],{au:b=>seqP(b,h?[K.I,K.IV,K.V,K.I]:[K.I,K.VI,K.IV,K.V7])}),
+  pkf([mc('In Do maggiore la sensibile è…','il Si, che vuole salire al Do',['il Sol','il Fa']),mc('Se in basso c’è la terza, l’accordo è…','in primo rivolto',['allo stato fondamentale','in secondo rivolto'])])]}},
+rivolti:{ob:'a riconoscere i <b>rivolti</b> con i loro <b>numeri</b>.',ric:'Triadi: 5/3 fondamentale · 6 primo rivolto · 6/4 secondo rivolto. Settime: 7 · 6/5 · 4/3 · 2.',nx:'Ora che leggi i numeri dei rivolti, scopriamo tutti i modi di finire una frase!',
+ ex:()=>{const{PS,fb,rvC,RN}=window.ARM,T=shf([0,1,2]),S=shf([3,4,5,6]),r=Math.random()*7|0,p=T[2],ns=c=>[c.b,...c.u].map(n=>n.nm).join(' – '),BS=['la fondamentale','la terza','la quinta'];
+  return[mc(`${fb(T[0],1)}<br>In una triade questi numeri indicano…`,PS[T[0]][1],[0,1,2].filter(x=>x!=T[0]).map(x=>PS[x][1])),
+  mc(`Triade, ${PS[T[1]][1].toLowerCase()}: quali numeri?`,fb(T[1]),[0,1,2].filter(x=>x!=T[1]).map(x=>fb(x))),
+  mc(`Accordo di ${RN[r]}, dal basso: ${ns(rvC(r,p))}. Che posizione è?`,PS[p][1],[0,1,2].filter(x=>x!=p).map(x=>PS[x][1])),
+  mc(`Nel ${PS[p][3].join('/')} di una triade, chi c’è al basso?`,BS[p],BS.filter((x,i)=>i!=p)),
+  mc(`Accordo di settima, ${PS[S[0]][1].toLowerCase()}: quali numeri?`,fb(S[0]),S.slice(1,3).map(x=>fb(x)))]}},
+cadenze:{ob:'come la musica <b>finisce le frasi</b>: le cadenze.',ric:'Perfetta V–I = punto · sospesa …–V = virgola · plagale IV–I = Amen · d’inganno V–VI = sorpresa!',nx:'Bravissimi! Ora mettetevi alla prova con i giochi.',
+ ex:()=>{const{CL,seqP}=window.ARM,N4=['Perfetta: punto! 🏠','Sospesa: e poi…? ✋','Plagale: Amen 🚲','D’inganno: sorpresa! 🙀'],G4=['V → I','… → V','IV → I','V → VI'],NN=['perfetta','sospesa','plagale','d’inganno'],O=shf([0,1,2,3]),
+  aq=i=>mc('Ascolta: quale cadenza è?',N4[i],shf([0,1,2,3].filter(k=>k!=i)).slice(0,2).map(k=>N4[k]),{au:b=>seqP(b,CL[i][7])}),
+  f=pkf(CL.filter((c,i)=>i>3)),g=O[2];
+  return[aq(O[0]),aq(O[1]),mc(`La cadenza ${NN[g]} è…`,G4[g],shf([0,1,2,3].filter(k=>k!=g)).slice(0,2).map(k=>G4[k])),
+  mc(`«${f[2]}» ${f[4]} Di chi parliamo?`,f[0],shf(CL.filter((c,i)=>i>3&&c!=f)).slice(0,2).map(c=>c[0])),
+  mc('Una cadenza serve a…','chiudere o sospendere una frase musicale',['suonare più forte','cambiare strumento'])]}}};
 const XS={};
 function xShow(id){const S=XS[id],q=S.qs[S.i],Q=$('#xq_'+id);stop();S.done=false;S.tr=0;
  $('#xp_'+id).textContent=`Domanda ${S.i+1} di ${S.qs.length} · Punti: ${S.sc}`;$('#xm_'+id).textContent='';$('#xn_'+id).style.display='none';
